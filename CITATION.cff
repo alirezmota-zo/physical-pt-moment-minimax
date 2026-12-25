@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "If you use this preprint or its accompanying formalization, please cite it as below."
+title: "Sharp statistical limits of partial-transpose moment measurements"
+authors:
+  - family-names: Motavalli
+    given-names: Ali Reza
+    orcid: "https://orcid.org/0009-0002-7640-125X"
+date-released: 2026-12-25
+repository-code: "https://github.com/alirezmota-zo/physical-pt-moment-minimax"
+license: CC-BY-4.0
+preferred-citation:
+  type: unpublished
+  title: "Sharp statistical limits of partial-transpose moment measurements"
+  authors:
+    - family-names: Motavalli
+      given-names: Ali Reza
+      orcid: "https://orcid.org/0009-0002-7640-125X"
+  year: 2026
+  notes: "Unrefereed preprint."
+  url: "https://github.com/alirezmota-zo/physical-pt-moment-minimax"
+keywords:
+  - quantum entanglement
+  - logarithmic negativity
+  - partial-transpose moments
+  - cyclic permutations
+  - minimax estimation
+  - statistical inverse problems

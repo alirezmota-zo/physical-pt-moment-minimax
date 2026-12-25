@@ -1,0 +1,1879 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\N}{\mathcal N}
+\newcommand{\E}{\mathcal E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\title{Sharp statistical limits of partial-transpose moment measurements}
+\author{Ali Reza Motavalli\thanks{Independent researcher. ORCID: \href{https://orcid.org/0009-0002-7640-125X}{0009-0002-7640-125X}.}}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Partial-transpose moments determine logarithmic negativity in finite
+dimension, but the statistical inverse problem is singular near the
+boundary of the state space. We obtain sharp minimax rates for an
+explicit quantum measurement protocol: each fresh block of copies
+produces a single binary cyclic-permutation test with expectation
+equal to a selected partial-transpose moment, at a cost equal to
+the order of that moment in copies. For arbitrary bipartite density operators of total dimension
+$D$, the minimax expected absolute error is
+$\Theta(n^{-1/(2D-3)})$ from $n$ copies, using the first $D$ moments.
+For promised pure states of maximum Schmidt rank $r$, it is instead
+$\Theta(n^{-1/(4r-6)})$ using the even moments through $2r$.
+A fixed finite menu suffices; the lower bounds survive adaptive
+selection of arbitrary orders, including orders growing with the
+copy budget. The three all-order rates remain sharp even when each
+block retains the full cyclic eigenphase rather than only a bit.
+Restricting to even binary moments gives the distinct sharp
+mixed-state rate $\Theta(n^{-1/(4D-5)})$ for $D\geq6$ and
+$\Theta(n^{-1/7})$ for two qubits. Our mixed-state obstruction is realized by
+genuine full-rank density operators near a product state, with the
+first $D-1$ moments identical and with positive versus negative partial
+transpose. At a fixed full-rank density with partial-transpose nullity
+$L\geq1$, the sharp all-order local rate is $\Theta(n^{-1/(2L)})$, and
+for $L\geq3$ the even-only local rate is $\Theta(n^{-1/(4L)})$.
+We also exhibit open sets of qubit--qutrit moment data where physical
+upper and lower negativity bounds differ strictly from signed spectral
+relaxations. We derive calibrated binary readout-noise rates, including
+a pure rank-two adaptive exception.
+The proofs combine characteristic-polynomial perturbations with
+explicit positive quantum-state realizations and rare-outcome
+Hellinger estimates. The explicit polynomial estimators require no nonconvex physical-law
+fit. The rates concern binary or specified cyclic-phase measurements,
+not unrestricted quantum measurements.
+\end{abstract}
+
+\section{Introduction}
+
+The partial transpose of a bipartite density operator need not be
+positive. Its negative spectral weight is a standard quantitative
+entanglement measure \cite{vidal}, and its power sums can be measured
+by cyclic permutations on multiple copies \cite{carteret05,carteret16}.
+Moment-based PPT tests, optimal consistency criteria and confidence
+intervals have been developed in \cite{yu,neven,elben}. The
+streaming protocol of Huang et al. \cite{huang} estimates a hierarchy
+of moments from shared sequential outcome records with
+order-independent active memory; that is a different observation
+architecture from disjoint cyclic blocks. Two-qubit
+negativity can be recovered from three nontrivial moments
+\cite{bartkiewicz}. Recent results include physical inverse spectral
+constraints for two qubits \cite{dou}, Ky Fan bounds at fixed purity
+\cite{jiang}, and optimal lower quadrature bounds from even moments
+\cite{chakrabarty}. These are distinct from the statistical question:
+at what rate can the negativity of an unknown physical state be
+recovered when each observation supplies only a binary estimate of
+a partial-transpose moment?
+
+We consider that particular data model rather than tomography or
+unrestricted collective measurements. Sharp rates require addressing
+two issues simultaneously. The moment inverse has multiple-root
+singularities, but some worst configurations approach pure states,
+where the binary variance also vanishes. Moreover, arbitrary signed
+spectral perturbations need not correspond to positive density
+operators after partial transpose. This paper resolves both issues
+for fixed finite dimensions, even when the binary moment orders
+may grow adaptively with the copy budget.
+
+\subsection{Setup and results}
+
+Let $d_A,d_B\geq2$, $D=d_A d_B$, and $r=\min(d_A,d_B)$.
+For a density matrix $\rho$ let $X=\rho^\Gamma$ denote the partial
+transpose on the second factor in a fixed local basis. Put
+\[
+ p_j(\rho)=\tr X^j,\qquad
+ \N(\rho)=\sum_i(-\lambda_i(X))_+,\qquad
+ \E(\rho)=\log(1+2\N(\rho)).
+\]
+The logarithm is natural. Always $p_1=1$ and
+$p_2=\tr\rho^2\leq1$ by Hilbert--Schmidt isometry of partial
+transpose. In particular $|p_j|\leq1$ for $j\geq2$.
+
+A \emph{binary moment shot} chooses an integer index $j\geq2$, consumes $j$ fresh iid copies,
+and returns $Y\in\{-1,1\}$ such that
+\[
+ \Pr_\rho(Y=-1\mid j)=q_j(\rho):=\frac{1-p_j(\rho)}2.
+\]
+This law is operational: a control-Hadamard test of the opposite
+cyclic permutations on $A^{\otimes j}$ and $B^{\otimes j}$
+has expectation $\operatorname{Re}\tr[U_j\rho^{\otimes j}]=p_j$.
+Indeed, expanding the copy indices around the two cycles reverses
+the second-factor indices, giving the trace of $(\rho^\Gamma)^j$.
+Only the binary output is retained, not a full cyclic eigenphase,
+representation label or any other quantum observation. Shot choices
+may depend on past outputs and an independent random seed; fresh
+blocks are disjoint. The budget $n$ counts input copies rather than
+number of shots. The selected order may grow with $n$, subject to
+the remaining copy budget. A strategy restricted to a fixed finite
+menu is a special case.
+
+For a state class $\mathcal C$ write $R_n(\mathcal C)$ for the
+infimum over such protocols and estimators of
+\[\sup_{\rho\in\mathcal C}\mathbb E_\rho|\widehat E-\E(\rho)|.\]
+The table summarizes the matching rates established below.
+\begin{center}
+\begin{tabular}{lll}
+\hline
+State class & Sufficient menu & Minimax expected error\\
+\hline
+All mixed and pure, all orders & $2,3,\ldots,D$ & $\Theta(n^{-1/(2D-3)})$\\
+Mixed, even bit orders ($D\geq6$) & $2,4,\ldots,2D$ & $\Theta(n^{-1/(4D-5)})$\\
+Two-qubit mixed, even bit orders & $2,4,6$ & $\Theta(n^{-1/7})$\\
+Pure states & $4,6,\ldots,2r$ & $\Theta(n^{-1/(4r-6)})$\\
+Local full rank, nullity $L\geq1$ (all)
+& $2,3,\ldots,D$ & $\Theta(n^{-1/(2L)})$\\
+Local full rank, nullity $L\geq3$ (even bits)
+& $2,4,\ldots,2D$ & $\Theta(n^{-1/(4L)})$\\
+\hline
+\end{tabular}
+\end{center}
+The same all-order rates hold for full phase outcomes (Section~7).
+All constants may depend on dimensions and, in the local result,
+the neighborhood. Fixed sufficient menus attain the upper bounds;
+the lower bounds allow arbitrary order selection at the stated copy
+cost. No dimension-uniform constants or unrestricted quantum
+measurement lower bounds are asserted.
+
+\section{A global Hellinger modulus for mixed states}
+
+A useful feature of the upper bound is that it holds even for the
+signed spectral relaxation
+\[
+ \mathcal X_D=\{x\in[-1,1]^D:\ \sum_i x_i=1,\ \sum_i x_i^2\leq1\}.
+\]
+On this set write $p_j(x)=\sum_i x_i^j$,
+$E(x)=\log\sum_i|x_i|$, and $P_j(x)$ for the binary moment law.
+For probability vectors let
+$h(P,Q)^2=\sum_a(\sqrt{P(a)}-\sqrt{Q(a)})^2$.
+
+\begin{theorem}\label{globalmod}
+For $D\geq4$ and all $x,y\in\mathcal X_D$,
+\[
+ |E(x)-E(y)|\leq C_D
+ \left(\max_{2\leq j\leq D}h(P_j(x),P_j(y))\right)^{2/(2D-3)}.
+\]
+\end{theorem}
+\begin{proof}
+Put $H=\max_j h(P_j(x),P_j(y))$ and
+$\delta=\max_j|p_j(x)-p_j(y)|$. By Newton identities, the coefficients
+of the monic polynomials
+$P(z)=\prod_i(z-x_i)$ and $Q(z)=\prod_i(z-y_i)$
+differ by at most $C_D\delta$. Their degree-$D-1$ coefficients
+agree since the traces coincide. Thus
+\begin{equation}\label{coeff}
+ |P(iu)-Q(iu)|\leq
+ \begin{cases}C_D\delta,&0<u\leq1,\\
+ C_D\delta u^{D-2},&u\geq1.
+ \end{cases}
+\end{equation}
+
+For any real $a$,
+$\int_0^\infty\log(1+a^2/u^2)\,du=\pi|a|$:
+for $a\ne0$ substitute $u=|a|v$ and integrate by parts, with
+vanishing boundary terms and remaining integral
+$2\int_0^\infty(1+v^2)^{-1}\,dv=\pi$. For $a=0$ the integral is zero.
+Summation yields
+\begin{equation}\label{imag}
+ \sum_i|x_i|-\sum_i|y_i|=
+ \frac2\pi\int_0^\infty\log\frac{|P(iu)|}{|Q(iu)|}\,du.
+\end{equation}
+Since both magnitudes are positive on this ray, the absolute
+integrand is at most
+\[
+ \log\left(1+\frac{|P(iu)-Q(iu)|}{\min(|P(iu)|,|Q(iu)|)}\right).
+\]
+For $u\geq1$ both magnitudes are at least $u^D$, giving contribution
+$O_D(\delta)$ by \eqref{coeff}. For $u\leq1$, each list contains
+an entry of magnitude at least $1/D$. If both second-largest
+magnitudes (counting multiplicities) are at least $b_*>0$, then
+\begin{equation}\label{tworoot}
+ \min(|P(iu)|,|Q(iu)|)\geq (b_*/D)u^{D-2}.
+\end{equation}
+We will use
+$\int_0^\infty\log(1+w/u^k)\,du=C_k w^{1/k}$ for $k>1$,
+by scaling, with finite positive $C_k$; the identity includes $w=0$.
+
+Let $b_x,b_y$ be the second-largest magnitudes and
+$b=\max(b_x,b_y)$. Fix a sufficiently small $b_0>0$ depending only
+on $D$. In the regime $b\leq b_0$ the dominant entry of each list
+is positive, $a=1-\sum_{\rm tail}x_i>1/2$ and $a\leq1$.
+Consequently $0\leq1-p_j(x)\leq C_D b_x$, and similarly for $y$,
+for the finite range of $j$. The binary law now gives the improved
+moment difference
+\begin{equation}\label{rare}
+ |p_j(x)-p_j(y)|=
+ 2|\sqrt{q_j(x)}-\sqrt{q_j(y)}|
+ (\sqrt{q_j(x)}+\sqrt{q_j(y)})\leq C_D H\sqrt b.
+\end{equation}
+It also prevents one tail scale from disappearing in the other
+list. In fact, setting $T(x)=p_2(x)-p_3(x)^{2/3}$,
+we have $p_3(x)=a^3+O_D(b_x^3)>c_D>0$ and hence
+\[
+ T(x)=\sum_{\rm tail}x_i^2+O_D(b_x^3).
+\]
+After reducing $b_0$, $c_D b_x^2\leq T(x)\leq C_D b_x^2$
+and $T$ is Lipschitz in $(p_2,p_3)$ on this region.
+
+Write $e=2/(2D-3)$. We may take $H\leq1$, since greater $H$
+is trivial by boundedness. If $b\leq K H^e$ then each negative sum
+is at most $(D-1)b$, which gives the result directly. Otherwise
+$b>K H^e$ and by \eqref{rare},
+\[
+ \frac{\delta}{b^2}\leq C_D H b^{-3/2}
+ \leq C_D K^{-3/2}H^{1-3e/2}.
+\]
+Here $1-3e/2>0$ because $D\geq4$. Taking $K$ large enough
+forces the smaller of $T(x),T(y)$ to be at least half the larger
+one, by Lipschitz continuity. Thus both second magnitudes are
+at least $c_D b$. Equations \eqref{imag} and \eqref{tworoot}
+and the scaled integral with $k=D-2>1$ give
+\[
+ \left|\sum_i|x_i|-\sum_i|y_i|\right|
+ \leq C_D[\delta+(\delta/b)^{1/(D-2)}]
+ \leq C_D H^e,
+\]
+using the exact identity $\frac{1-e/2}{D-2}=e$.
+
+When $b\geq b_0$, compactness handles possible imbalance. On ordered
+lists in $\mathcal X_D$ the first $D$ moments are injective, by
+Newton identities. The compact sets of lists with second magnitude
+at least $b_0$ and at most $b_0/2$ have disjoint moment images and
+positive separation. Thus if $\delta$ is sufficiently small both
+second magnitudes are at least $b_0/2$. Otherwise $H$ is bounded
+below because $\delta\leq C H$, and the result is trivial.
+In the former case \eqref{tworoot} yields the stronger
+$C_D\delta^{1/(D-2)}\leq C_D H^e$.
+Finally, $\sum_i|x_i|\geq1$ by trace, so taking logarithms incurs
+at most a Lipschitz factor one, proving the theorem.
+\end{proof}
+
+\section{Sharp physical mixed-state lower bound}
+
+\begin{theorem}\label{global}
+For every $d_A,d_B\geq2$ the global minimax risk of the binary moment
+experiment satisfies
+\[
+ R_n(\mathcal D)=\Theta(n^{-1/(2D-3)})
+\]
+where $\mathcal D$ is the full density-state space. The upper
+uses orders $2,\ldots,D$; the lower allows arbitrary adaptive
+orders at their copy costs.
+There are strictly positive density matrices converging to the same
+pure product state with equal moments $p_1,\ldots,p_{D-1}$, one PPT
+and one NPT, whose logarithmic negativities differ by $\Theta(t)$
+and whose $D$-th moments differ by $\Theta(t^{D-1})$.
+\end{theorem}
+
+\begin{proof}[Upper bound]
+Allocate fixed positive fractions of the copy budget to each moment
+order $2,\ldots,D$. If $m_j$ independent observations are used
+at index $j$, its empirical binary law $\widehat P_j$ satisfies
+$\mathbb E h^2(\widehat P_j,P_j)\leq2/m_j$. Indeed for nonzero
+probability $p$, $(\sqrt{\hat p}-\sqrt p)^2\leq(\hat p-p)^2/p$,
+whose expectation is $(1-p)/m_j$; zero probabilities give exact
+zeros. Fit a candidate density minimizing the maximum Hellinger
+distance of its laws to the empirical laws. Such a fit exists by
+compactness and can be selected measurably since the observation
+space is finite. The triangle inequality and feasibility of the
+true state give $\mathbb E H\leq C_D n^{-1/2}$ between fit and
+truth. Theorem~\ref{globalmod} and Jensen yield the asserted upper
+bound. The fit could even use the signed spectral relaxation;
+we make no computational-efficiency claim.
+\end{proof}
+
+\subsection{An almost rank-one spectral cancellation}
+
+Let $L=D-1$ and $a_1=0<a_2<\cdots<a_L$ with distinct positive
+$a_i$ for $i\geq2$. Put $A=\sum_i a_i$, $f(w)=\prod_i(w-a_i)$.
+For sufficiently small fixed nonzero $h$ of suitable sign,
+$f(w)-h$ has simple roots $b_i$ arbitrarily close to the $a_i$,
+with $b_1<0$ and all others positive. This follows by the implicit
+function theorem and $b_1'(0)=1/f'(0)\ne0$.
+Consider the monic degree-$D$ polynomials
+\begin{equation}\label{collision}
+ P_t(z)=(z-1+tA)\prod_{i=1}^L(z-t a_i),\qquad
+ Q_t(z)=P_t(z)+h t^L.
+\end{equation}
+Their coefficients other than the constant agree, so their power
+sums agree through order $D-1$ by Newton identities. At order $D$
+the difference has magnitude $D|h|t^L$. The difference is $O_j(t^L)$
+for every other fixed higher order, by the recurrence for power
+sums and bounded coefficients.
+
+To identify the roots of $Q_t$, substitute $z=tw$ and divide by
+$t^L$ to obtain $(tw-1+tA)f(w)+h$, converging on compact sets to
+$-f(w)+h$. Each simple limiting root gives a nearby real root
+$\beta_i(t)$ of this equation; the implicit function theorem
+also gives smooth dependence near zero. Thus the tail consists
+of $t\beta_i(t)$ with $\beta_i(t)\to b_i$, exactly one negative.
+The remaining root $\alpha(t)=1-t\sum_i\beta_i(t)$ is real and
+positive, by conjugation of roots and the trace coefficient.
+The spectra of $P_t,Q_t$ are trace-one lists with negative weights
+$0$ and $-t\beta_1(t)=\Theta(t)$ respectively.
+For any fixed $j\geq2$ the $P_t$ moments equal
+$(1-tA)^j+O_j(t^2)=1-jAt+O_j(t^2)$. Hence both spectra have
+binary failure probabilities $\Theta(t)$. We next ensure that
+these algebraic perturbations are physically realisable.
+
+\subsection{Physical realization by a local rectangular block}
+
+Suppose $D\geq6$, so one local dimension is at least three.
+Write $P_0=|00\rangle\langle00|$. Choose a two-by-two
+local rectangular subspace $W$ orthogonal to $|00\rangle$,
+for instance with second-system indices $1,2$ and first-system
+indices $0,1$ when $d_B\geq3$, and reverse roles otherwise.
+On $W$, the symmetric projector $P_{\rm sym}=(I+F)/2$
+has rank three ($F$ is the two-qubit swap), and its partial
+transpose is $(I+2|\Phi\rangle\langle\Phi|)/2$ with
+$\Phi$ maximally entangled on $W$, strictly positive definite.
+Choose three distinct nearby positive weights on an orthonormal
+basis of its symmetric support. This preserves strict positivity
+after partial transpose on $W$. Complete to a Hermitian operator
+$T_1$ on $P_0^\perp$ by adding distinct positive diagonal product
+weights on the basis vectors outside $W$ and $P_0$, different
+also from the three symmetric weights. Its eigenvalues on
+$P_0^\perp$ are one zero and $D-2$ distinct positive numbers.
+Use these as the $a_i$ in \eqref{collision}. Its partial transpose
+is strictly positive on $P_0^\perp$.
+
+Each eigenprojector of $T_1$ is either supported on the same local
+rectangle $W$, or is a coordinate product projector outside
+$W$ and $P_0$. Consequently its partial transpose is still
+supported on $P_0^\perp$. Replace $T_1$'s eigenvalues in this
+fixed eigenbasis by $\beta_i(t)$, obtaining $T_2(t)$.
+By choice of sufficiently small $h$ and then $t$, its partial
+transpose is still strictly positive definite on $P_0^\perp$.
+Now
+\[
+ \rho_1(t)=(1-tA)P_0+t T_1^\Gamma,\qquad
+ \rho_2(t)=\alpha(t)P_0+t T_2(t)^\Gamma
+\]
+are positive definite, trace one, and have the exact desired PT
+spectra by block structure. Both converge to $P_0$.
+
+\subsection{Two qubits}
+
+For $D=4$, take the three tail roots of $P_t$ to be $0,u,v$
+before multiplication by $t$, where $0<u<v$. More generally, a
+spectrum $(a,t c,t d,-tq)$ with $a$ near one, $c,d>0$, and
+$0\leq q<d$ is realized by the PT matrix with diagonal entries
+$a,t c$ on $|00\rangle,|11\rangle$ and a block
+\[
+ \frac t2\begin{pmatrix} d-q&d+q\\d+q&d-q\end{pmatrix}
+\]
+on $|01\rangle,|10\rangle$. Its inverse partial transpose moves
+the off-diagonal entry to the $|00\rangle,|11\rangle$ block,
+whose determinant is $atc-t^2(d+q)^2/4>0$ for small $t$.
+The other two diagonal entries are positive. For $P_t$ take
+$(a,c,d,q)=(1-tA,u,v,0)$. For $Q_t$ take
+$(\alpha(t),\beta_2(t),\beta_3(t),-\beta_1(t))$,
+which satisfy the conditions by the small perturbation. Both
+density operators are strictly positive and trace one. This
+uses only explicit matrix positivity, not the complete
+two-qubit inverse spectrum theorem of \cite{dou}.
+
+\subsection{Completion of the statistical lower bound}
+
+Write $L=D-1$, $a_0=1-tA$ for the dominant root of $P_t$,
+and $\alpha$ for that of $Q_t$. By $Q_t(\alpha)=0$,
+\[
+ \alpha-a_0=\frac{-h t^L}{\prod_{i=1}^L(\alpha-t a_i)}
+ =O(t^L).
+\]
+Both dominant roots lie in $[1-Ct,1-ct]$ for small $t$, and all
+tails have magnitude at most $Bt$ for constants $c,C,B>0$.
+For any integer $j\geq2$, the dominant power has deficit
+$1-a^j\asymp\min(jt,1)$ uniformly for $a$ in that interval:
+use $1-(1-ct)^j\geq1-e^{-cjt}$ and the Bernoulli inequality
+for the upper bound. The absolute tail power sum is at most
+$L(Bt)^j=O(t^2)$ uniformly, negligible relative to $\min(jt,1)$.
+Moreover $p_j\geq0$ for sufficiently small $t$, since the relative
+tail sum is bounded by $L(Bt/a)^j\leq L(2Bt)^j<1$ uniformly
+in $j\geq2$. Thus for both laws
+$q_j\asymp\min(jt,1)$ and $1-q_j\geq1/2$, uniformly in order.
+
+Moments agree exactly for $j<D$. For every $j\geq D$, the
+mean-value estimate on the dominant roots gives
+\[
+ |\Delta p_j|\leq Cj t^L e^{-cjt}+2L(Bt)^j.
+\]
+The relative entropy is bounded by the binary chi-squared
+divergence. Dividing it by the copy cost $j$ gives, uniformly,
+\[
+ \frac{\mathrm{KL}_j}{j}
+ \leq C\left[
+  \frac{j t^{2L}e^{-2cjt}}{\min(jt,1)}+
+  \frac{(Bt)^{2j}}{j\min(jt,1)}
+ \right]\leq C' t^{2L-1}.
+\]
+Indeed for $jt\leq1$ the first prefactor $j/\min(jt,1)$ is $1/t$,
+and for $jt\geq1$ use boundedness of $x e^{-2cx}$ at $x=jt$.
+The second term is at most $(Bt)^{2D}/t$ for small $t$.
+For $j<D$ the divergence is zero. Thus no upper bound on the
+allowed order is needed beyond copy cost.
+
+For an adaptive strategy condition on history and its independent
+seed. Given these, the action rule is the same deterministic rule
+under either state and contributes zero conditional relative entropy.
+The entropy chain rule with the cost-weighted one-step
+bound, including recorded actions and budget-limited stopping
+(or padding after stopping with zero-cost deterministic outputs),
+gives total relative entropy at most $C n t^{2D-3}$. Take
+$t=c_0 n^{-1/(2D-3)}$ for a sufficiently small fixed $c_0$;
+Pinsker's inequality bounds total variation by $1/2$. Le Cam's
+two-point absolute-loss bound gives risk at least $c't$, since
+the logarithmic negativity gap is comparable to $t$. This proves
+Theorem~\ref{global} even when adaptive orders grow with $n$.
+The rare-event variance, rather than a uniformly nondegenerate
+noise premise, determines the denominator $2D-3$.
+
+\section{Even moments only: sharp rates and a two-qubit exception}
+
+Even-moment data are a widely used alternative to signed PT
+moment data \cite{chakrabarty}. The absence of odd moments
+strictly worsens the global mixed-state rate, but actual
+two-qubit constraints affect the exponent in that dimension.
+
+\begin{theorem}\label{even}
+Restrict the binary architecture to even orders $j=2k$.
+For $D\geq6$, the global minimax expected error is
+$\Theta(n^{-1/(4D-5)})$, attained with orders $2,4,\ldots,2D$.
+For two qubits, the sharp rate is instead $\Theta(n^{-1/7})$,
+attained with orders $2,4,6$. In both cases the lower bound holds
+against arbitrary adaptive even-order choices at their copy costs.
+\end{theorem}
+
+\subsection{A general even-moment Hellinger upper bound}
+
+Use the signed spectral class of Section~2 and define
+$G_x(z)=\prod_i(z+x_i^2)$.
+For $\delta=\max_{1\leq k\leq D}|p_{2k}(x)-p_{2k}(y)|$,
+Newton identities give coefficient differences $O_D(\delta)$
+for $G_x,G_y$. The imaginary-axis identity now becomes
+\[
+ \sum_i|x_i|=\frac1\pi\int_0^\infty
+ \log[G_x(u^2)/u^{2D}]\,du.
+\]
+On $u\geq1$, $|G_x(u^2)-G_y(u^2)|\leq C\delta u^{2D-2}$
+by monicity and $G_x,G_y\geq u^{2D}$, so the comparison integral
+is $O(\delta)$. For $0<u\leq1$ the coefficient difference yields
+$|G_x(u^2)-G_y(u^2)|\leq C\delta$.
+
+Let $b$ be the larger second magnitude and $H$ the maximum
+binary Hellinger distance over the $D$ even moments. For small $b$,
+the same dominant-root argument as in Section~2 gives
+$\delta\leq C H\sqrt b$. The modified diagnostic
+$T(x)=p_2(x)-\sqrt{p_4(x)}$ satisfies
+$T(x)=\sum_{\rm tail}x_i^2+O_D(b_x^4)\asymp b_x^2$,
+using $p_4=a^4+O_D(b_x^4)$ for dominant root $a\geq1/2$.
+It is Lipschitz in the moment data here. Put $e=2/(4D-5)$.
+If $b\leq KH^e$, both negative sums are $O(H^e)$;
+otherwise $\delta/b^2\leq C K^{-3/2}H^{1-3e/2}$, so taking
+$K$ sufficiently large makes both second magnitudes comparable
+to $b$, just as in Section~2. Then on $(0,1]$
+\[
+ \min(G_x(u^2),G_y(u^2))\geq c_D b^2 u^{2D-4}.
+\]
+Using the scaled logarithm integral of Section~2 yields
+\[
+ \left|\sum_i|x_i|-\sum_i|y_i|\right|
+ \leq C_D\big[\delta+(\delta/b^2)^{1/(2D-4)}\big]
+ \leq C_D H^e,
+\]
+since $(1-3e/2)/(2D-4)=e$. When $b$ is bounded away from zero,
+both second magnitudes are comparable for small $\delta$ by
+compactness and injectivity of the first $D$ power sums on
+ordered squared lists. Otherwise $H$ is bounded below and
+boundedness suffices. The former case yields the stronger
+$C_D\delta^{1/(2D-4)}$. This proves the general Hellinger
+modulus $H^{2/(4D-5)}$; empirical Hellinger fitting as in
+Section~3 gives the asserted upper.
+
+\subsection{Exact physical sign-sum crossing in higher dimensions}
+
+A new obstruction is needed for the lower, since squared
+moments do not encode the signed sum directly. Let $m=D-1$.
+As in Section~3.2, choose a product projector $P_0$ and a
+two-by-two local rectangle $W$ disjoint from it. There are
+$m-4\geq1$ remaining coordinate product slots. On $W$
+take the signed PT eigenvalues $10,2,z,-1$, where
+$z\in[.9,1)$. Use the two-qubit construction with $10,z$
+on the first and last basis vectors and middle block having
+eigenvalues $2,-1$. Its inverse PT is strictly positive because
+$10z-(2+1)^2/4>0$ and the two middle diagonal entries are
+positive. This eigenbasis is independent of $z$.
+Place weight $v\in(0,.5]$ on one external slot and distinct
+fixed weights greater than 10 on any others. The tail list
+\[
+ a=(v,z,-1,2,10,\ldots)
+\]
+has exactly one negative entry. Its inverse PT is strictly
+positive on $P_0^\perp$. All eigenprojectors are supported
+on $W$ or are coordinate product projectors away from $P_0$,
+and PT preserves this support.
+
+Let $u_i=a_i^2$ in increasing order, $\sigma_i$ the corresponding
+signs $(+,+,-,+,\ldots,+)$, and $f(w)=\prod_{i=1}^m(w-u_i)$.
+For small constant perturbation $f+h$, its roots $u_i(h)$
+remain simple, positive and close to the matching roots $u_i$,
+and the first $m-1$ squared power sums agree. Define
+\[
+ F(v,z,h)=\sum_i\sigma_i\sqrt{u_i(h)}
+              -\sum_i\sigma_i\sqrt{u_i}.
+\]
+At $h=0$,
+\[
+ \partial_h F(v,z,0)=-\frac12\sum_i
+                 \frac{\sigma_i}{\sqrt{u_i}f'(u_i)}.
+\]
+This derivative has both signs. With $z=.9$ fixed and
+$v\downarrow0$, the first summand diverges with sign
+$(-1)^{m-1}$ before the common factor $-1/2$; all other
+summands remain bounded. With $v=.5$ fixed and $z\uparrow1$,
+the second and third summands diverge with sign $(-1)^{m-2}$
+before that same factor, since their root-derivative signs are
+opposite and their $\sigma_i$ are opposite. The others
+remain bounded. Choose fixed interior endpoints where these
+signs are strict, then join by a compact parameter path in the
+admissible region. The roots are uniformly separated and
+positive along the path, and the inverse-PT tail matrices
+have a uniform positive minimum eigenvalue on $P_0^\perp$.
+The implicit function theorem and compactness therefore permit
+a common small interval of $h$ on which the perturbed roots
+are continuous and the corresponding inverse PT matrices
+remain positive on $P_0^\perp$.
+
+Choose fixed nonzero $h$ so small that $F$ has opposite signs at
+the chosen endpoints. Intermediate value gives a parameter
+where $F=0$. The signed tail lists $a$ and
+$b=(\sigma_i\sqrt{u_i(h)})_i$ thus have a common signed sum
+$A>0$ and identical first $m-1$ even power sums. Their unsigned
+sums differ strictly: the derivative of $\sum_i\sqrt{u_i(h)}$
+is $-1/2$ times the order-$m-1$ divided difference of
+$w^{-1/2}$ on positive distinct roots, of strict fixed sign.
+This derivative is continuous and uniformly bounded away from zero
+on the compact path and a sufficiently small closed interval of $h$.
+Since their signed sums agree, their negative weights differ.
+
+Use the same fixed eigenbasis to realize these tails as
+$T_a,T_b$, with strictly positive inverse PT on $P_0^\perp$.
+Then the normalized states
+\[
+ \rho_a(t)=(1-tA)P_0+tT_a^\Gamma,\qquad
+ \rho_b(t)=(1-tA)P_0+tT_b^\Gamma
+\]
+are positive definite for small $t>0$. Their PT spectra have
+identical large root $1-tA$, equal even moments up through
+order $2m-2=2D-4$, and different negative weights with gap
+$\Theta(t)$. Both are NPT; this witness does not require
+a PPT-versus-NPT pair.
+
+For every even $j\geq2$, the failure probability is
+$\asymp\min(jt,1)$, uniformly in $j$, since the total tail
+power magnitude is at most $m(Bt)^j\leq C t^2$ while
+$\min(jt,1)\geq t$ for small $t$. Also $1-q_j\geq1/2$.
+Differences vanish through order $2m-2$, and for $j\geq2m$
+are at most $2m(Bt)^j$. The per-copy entropy bound is hence
+$C(Bt)^{4m}/t=O(t^{4m-1})$ uniformly over all even orders.
+The cost-weighted chain rule and Le Cam argument of Section~3.4,
+with $t=c n^{-1/(4m-1)}$, give the matching lower
+$n^{-1/(4D-5)}$.
+
+\subsection{The sharper two-qubit physical upper bound}
+
+For two qubits, an NPT spectrum can be written
+$(a,y,z,-q)$ with $a\geq y\geq z\geq0$, $0<q\leq1/2$
+and $q\leq y$ by the two-qubit physical inverse theorem
+\cite{dou}. A PPT spectrum has $q=0$ in negativity notation.
+In either case let $a$ be the largest positive eigenvalue and
+$A=1-a\geq0$; necessarily $a\geq1/4$.
+In the NPT case write $d=y-q\geq0$ so $z=A-d\geq0$.
+
+Let $e_i$ be the signed elementary symmetric functions, $e_1=1$.
+The characteristic polynomial $P(z)=z^4-z^3+e_2 z^2-e_3 z+e_4$
+obeys
+\begin{align*}
+ P(z)P(-z)={}&z^8+(2e_2-1)z^6+(e_2^2+2e_4-2e_3)z^4\\
+            &+(2e_2e_4-e_3^2)z^2+e_4^2.
+\end{align*}
+This is $\prod_i(z^2-\lambda_i^2)$. Thus $p_2,p_4,p_6$
+determine $e_2,B=e_4-e_3,C=2e_2e_4-e_3^2$ as Lipschitz
+polynomial functions on bounded moment ranges.
+
+For NPT,
+$e_2=aA+dz-qy$ and $e_3=a(dz-qy)-qyz$, giving
+\[
+ e_2-e_3=A(a+dz-qy)+qyz\geq Aa/2\geq A/8.
+\]
+For PPT, $3e_3=\sum_{i<j}\lambda_i\lambda_j
+(1-\lambda_i-\lambda_j)\leq e_2$, while $e_2\geq aA$,
+giving the same weaker lower bound.
+For two candidates (primed and unprimed) the exact identity
+\begin{align*}
+ \Delta C={}&(e_2-e_3+e'_2-e'_3)\Delta e_4
+     +(e_4+e'_4)\Delta e_2+(e_3+e'_3)\Delta B
+\end{align*}
+therefore implies $|\Delta e_4|,|\Delta e_3|\leq C_0\delta/s$
+when $s=\max(A,A')>0$ and $\delta$ is the maximum error in the
+three even moments. Here coefficients are uniformly bounded.
+Order candidates so $q\geq q'\geq0$. If $q>0$, compare
+their polynomials at $-q$. The first vanishes and the
+second magnitude is at least $q^2(q-q')/4$, using its
+largest positive eigenvalue and two other nonnegative roots
+(or all nonnegative in the PPT case). Thus
+\begin{equation}\label{d4gap}
+ q-q'\leq C_0\delta/(s q^2).
+\end{equation}
+
+For the binary experiment, $q_{2k}\leq(1-a^{2k})/2\leq kA$,
+so $\delta\leq C_0 H\sqrt s$ over the three moments.
+Set $h=H^{2/7}$, $H\leq1$. If $q\leq h$ trivial; if also
+$s\geq h$ when $q>h$, \eqref{d4gap} gives
+$O(H/h^{5/2})=O(h)$. For $s<h$ use instead
+\[
+ B=a q y-a d z+Aqyz=q^2+O(qA+A^2)
+\]
+for NPT, and $B=O(A^2)$ for PPT by products of tail weights
+of sum $A$. Hence
+$|q^2-(q')^2|\leq C_0[\delta+(q+q')s+s^2]$.
+Divide by $q+q'\geq q>h$ and use $s<h$ to obtain
+$C_0[\delta/h+s+s^2/h]\leq C_0[H/\sqrt h+h]=O(h)$.
+At $H=0$ the same inequalities hold with an arbitrarily small
+positive comparison threshold $h$, then pass to zero; if $s=0$,
+both spectra are pure product by $p_2\leq1$. This gives uniform
+$O(H^{2/7})$ modulus, hence statistical upper $O(n^{-1/7})$
+from $p_2,p_4,p_6$.
+
+For a matching lower take tail list $(-q,z,y)$,
+$0<q<z<y$. Keep its signed total $A=z+y-q$ and squared sum
+$q^2+z^2+y^2$ fixed while varying $q$ slightly; $z,y$ can be
+solved locally by the implicit function theorem since the
+Jacobian in $(z,y)$ is
+$\left(\begin{smallmatrix}1&1\\2z&2y\end{smallmatrix}\right)$
+with nonzero determinant. Choose two different sufficiently
+close values $q,q'>0$; both tail lists give strictly positive
+density operators after scaling by $t$ and appending
+$1-tA$, by the explicit X-state construction of Section~3.3.
+Their negativity difference is $\Theta(t)$, $p_2$ agrees
+exactly, and even moments $j\geq4$ differ by at most
+$6(Bt)^j$. The same uniform rare probability and relative
+entropy bound now gives $O(t^7)$ per copy. Taking
+$t=c n^{-1/7}$ completes the lower and Theorem~\ref{even}.
+
+\section{Pure states: a distinct sharp exponent}\label{pure-section}
+
+For a pure state, let $\lambda=(\lambda_1,\ldots,\lambda_r)$
+be its Schmidt probabilities, with zeros appended. The standard
+PT spectrum consists of $\lambda_i$ and
+$\pm\sqrt{\lambda_i\lambda_j}$ for $i<j$, with further zero
+eigenvalues if necessary \cite{calabrese,vidal}. Consequently
+\[
+ p_{2k}=\left(\sum_i\lambda_i^k\right)^2,\qquad
+ p_{2k+1}=\sum_i\lambda_i^{2k+1},\qquad
+ E=2\log S_\lambda,\quad S_\lambda=\sum_i\sqrt{\lambda_i}.
+\]
+In particular even moments through $2r$ determine Schmidt
+probabilities by Newton identities. We next quantify the inverse.
+
+\begin{theorem}\label{pure}
+Let $\delta=\max_{2\leq k\leq r}|p_{2k}(\lambda)-p_{2k}(\mu)|$.
+The uniform pure-state deterministic modulus
+$|E(\lambda)-E(\mu)|\leq C_r\delta^{1/(2r-2)}$
+has sharp exponent, even if any further fixed finite number of
+PT moments are supplied.
+In the binary moment experiment with promised pure states the
+minimax expected error is $\Theta(n^{-1/(4r-6)})$; the upper
+uses $4,6,\ldots,2r$ and the lower holds for arbitrary adaptive
+orders at their copy costs.
+\end{theorem}
+\begin{proof}
+The power sums of Schmidt probabilities are bounded below by
+$r^{1-k}$, so taking their positive square roots from $p_{2k}$
+is Lipschitz on the allowed range. Newton identities therefore
+give $O_r(\delta)$ coefficient differences of
+$G_\lambda(x)=\prod_i(x+\lambda_i)$ and $G_\mu$.
+For $0<x\leq1$,
+$G_\lambda\geq x^{r-1}/r$ because $\lambda_{\max}\geq1/r$.
+Since $0\leq xG'_\mu/G_\mu\leq r$,
+\[
+ \left|\frac{xG'_\lambda}{G_\lambda}-
+ \frac{xG'_\mu}{G_\mu}\right|
+ \leq C_r\min(1,\delta/x^{r-1});
+\]
+indeed subtract with denominator $G_\lambda$ and use coefficient
+bounds for $G_\lambda-G_\mu$ and $x(G'_\lambda-G'_\mu)$.
+For $x\geq1$ the bound is $C_r\delta/x$ by the degree bound.
+The elementary identity
+$\sqrt a=\pi^{-1}\int_0^\infty x^{-1/2}a/(x+a)\,dx$
+for $a\geq0$ gives
+\begin{equation}\label{pureint}
+ S_\lambda=\frac1\pi\int_0^\infty
+ x^{-1/2}(r-xG'_\lambda/G_\lambda)\,dx.
+\end{equation}
+Split the difference integral at $\delta^{1/(r-1)}$ and one:
+the bound is $C_r\delta^{1/(2r-2)}$. The logarithm on
+$[1,\sqrt r]$ is Lipschitz. Large $\delta$ is covered by boundedness.
+
+For sharpness when $r\geq3$, put $m=r-1$ and choose $m$
+distinct strictly positive numbers $a_i$. Form
+$f(z)=\prod_{i=1}^m(z-a_i)$ and perturb its constant by a small
+nonzero $h$. The $m$ simple roots $b_i$ remain positive and the
+first $m-1$ powers agree, with total $A$, whereas the $m$-th
+powers differ by $-mh$ when the new polynomial is $f+h$. Moreover $\sum_i\sqrt{a_i}\ne\sum_i\sqrt{b_i}$
+for sufficiently small $h\ne0$: the derivative at zero of the
+latter sum is
+$-\frac12\sum_i[a_i^{1/2}f'(a_i)]^{-1}$,
+a negative multiple of the order-$m-1$ divided difference of
+$x^{-1/2}$ on positive distinct nodes. It is nonzero by the
+repeated Rolle theorem and the strict sign of that derivative.
+The Schmidt lists
+$(1-tA,t a_1,\ldots,t a_m)$ and
+$(1-tA,t b_1,\ldots,t b_m)$
+have all fixed-order PT moment differences $O(t^m)$
+and difference in $S$ comparable to $\sqrt t$.
+For $r=2$ use $(1-t,t)$ and $(1-2t,2t)$, with moment difference
+$O(t)$ and negativity gap comparable to $\sqrt t$. This establishes
+sharpness of the deterministic exponent.
+
+For the statistical upper put
+\[s_\lambda=1-\max_i\lambda_i,\quad s=\max(s_\lambda,s_\mu),\quad
+H=\max_{2\leq k\leq r}h(P_{2k}(\lambda),P_{2k}(\mu)).\]
+By power comparisons, $1-p_4$ is comparable to $s_\lambda$:
+$\sum\lambda_i^2\leq1-s_\lambda$ and
+$\sum\lambda_i^2\geq(1-s_\lambda)^2$; all fixed $1-p_{2k}$
+are at most $C_r s_\lambda$. Thus $\delta\leq C_r H\sqrt s$.
+When $r\geq3$ and $s\leq H^{2/(2r-3)}$, the bound
+$S_\lambda-1\leq\sqrt{(r-1)s}$ and its analogue imply
+$|E(\lambda)-E(\mu)|\leq C_r H^{1/(2r-3)}$.
+Otherwise take the list with larger $s$, whose two largest weights
+are at least $1/r$ and $s/(r-1)$. Its $G$ on $(0,1]$ is bounded
+below by $s x^{r-2}/[r(r-1)]$, so the same integral comparison
+in \eqref{pureint} gives
+\[
+ |E(\lambda)-E(\mu)|\leq C_r(H/\sqrt s)^{1/(2r-4)}
+ \leq C_r H^{1/(2r-3)}.
+\]
+For $r=2$ write $u=\lambda_1\lambda_2$. Then
+$S^2=1+2\sqrt u$ and $\sqrt{q_4}=\sqrt{2u(1-u)}$.
+As a function of $\sqrt u\in[0,1/2]$, the latter has derivative
+$\sqrt2(1-2u)/\sqrt{1-u}$ bounded strictly away from zero.
+The same exponent one in $H$ follows. An empirical Hellinger
+fit over the compact Schmidt simplex, allocating copies to
+$4,6,\ldots,2r$, yields the stated sampling upper by the empirical
+bound used earlier and Jensen.
+
+For the lower use the above tail pair with $m=r-1$. For $r\geq3$,
+the dominant Schmidt probability $a_0=1-tA$ agrees. If $k\geq2$,
+then $1-\sum_i\lambda_i^k\asymp\min(kt,1)$ uniformly by the
+dominant-tail comparison used in Section~3.4. Hence for all
+$j\geq3$, $q_j\asymp\min(jt,1)$ and $1-q_j\geq1/2$.
+For even $j=2k\geq4$, the moment difference vanishes for $k<m$
+and otherwise is at most $4m(Bt)^k$ since it is a difference of
+squares of power sums in $[0,1]$. For odd $j\geq3$ it vanishes
+when $j<m$, and otherwise is at most $2m(Bt)^j$. These estimates
+give the relative entropy divided by order $j$ bounded by
+$C(Bt)^{2m}/t=O(t^{2r-3})$, uniformly in all $j\geq3$;
+$p_2=1$ is deterministic.
+
+For $r=2$ use $(1-t,t)$ and $(1-2t,2t)$. Again
+$q_j\asymp\min(jt,1)$ for $j\geq3$. For odd $j$ the
+moment difference is at most $C[jt e^{-cjt}+(2t)^j]$
+by mean value on the dominant weights; for even $j=2k\geq4$
+apply the same argument to the $k$-th power sums and square,
+giving $C[jt e^{-c'jt}+(2t)^{j/2}]$. Thus the divergence divided
+by $j$ is $O(t)$ uniformly, by exactly the exponential
+prefactor comparison in Section~3.4. In both cases adaptive
+conditioning and the copy-cost chain rule, with
+$t=c n^{-1/(2r-3)}$, give Le Cam risk at least a constant
+times $\sqrt t$, proving the stated result.
+
+\end{proof}
+
+\section{Local mixed rates at a full-rank state}\label{local-section}
+
+\begin{theorem}\label{local}
+Fix a positive-definite density $\rho_0$ with $L=\dim\ker
+\rho_0^\Gamma\geq1$. In any sufficiently small closed trace-norm
+ball $\mathcal U$ of positive radius centered at $\rho_0$, the
+binary moment minimax risk is $\Theta(n^{-1/(2L)})$. The upper
+uses $2,\ldots,D$ and the lower allows arbitrary adaptive order. The result includes an already NPT center.
+For nullity zero, the sharp rate is $\Theta(n^{-1/2})$ at a
+strictly NPT center; near a strictly PPT center the functional
+is identically zero.
+\end{theorem}
+\begin{proof}
+For the upper, choose the ball sufficiently small that by eigenvalue
+continuity the characteristic roots divide into clusters near zero,
+the strictly positive roots, and the strictly negative roots of
+$X_0=\rho_0^\Gamma$. Omit empty clusters. At $X_0$, the
+corresponding monic factors are pairwise coprime. The multiplication
+map on their coefficient tuples has invertible derivative:
+if $\sum_i\Delta f_i\prod_{j\ne i}f_j=0$ with
+$\deg\Delta f_i<\deg f_i$, reducing modulo $f_i$ and using
+coprimality forces $\Delta f_i=0$. Domain and range have equal
+dimension. Its local inverse is smooth by the inverse function
+theorem, with bounded derivative on a smaller coefficient
+neighborhood. Thus each cluster factor has Lipschitz coefficient
+dependence on $(p_2,\ldots,p_D)$, by Newton identities.
+The sum of strictly negative nonzero roots is Lipschitz in these
+coefficients.
+
+For the factor of degree $L$ near zero, compare two monic
+polynomials $f,g$ with coefficient difference $O(\delta)$.
+Surround the $L$ roots of $f$ with discs of radius
+$R_0=(C\delta)^{1/L}$ for sufficiently large $C$. Choose
+$R\in[R_0,2R_0]$ avoiding boundary degeneracies among the finitely
+many discs. At every boundary point of the union (including any hole boundaries), the
+distance to each root is at least $R$, so
+$|f(z)|\geq R^L>|f(z)-g(z)|$, since all roots remain bounded.
+Rouch\'e's theorem matches root counts in each component, and
+each component has diameter at most $2LR\leq4LR_0$. Thus roots match with
+multiplicities at distance $O(\delta^{1/L})$ (zero error trivial);
+all roots here are real. The negative-part sum of that cluster
+is Hölder with exponent $1/L$. For larger $\delta$ use compact
+boundedness. Therefore $E$ is locally Hölder on $\mathcal U$
+in ordinary moment error. Empirical moment means with fixed
+fractions of the budget have expected maximum error $O(n^{-1/2})$;
+a closest-moment fit on the compact ball and Jensen give the upper.
+
+For the lower with $L\geq2$, choose two fixed lists $a,b$ of
+length $L$ from a constant-polynomial perturbation as in
+Section~3.1, with $a$ nonnegative, $b$ one negative, common
+first $L-1$ powers, common sum $A$, and distinct $L$-th powers.
+In a fixed orthonormal kernel basis $(e_i)$ set
+\[
+ X_a(t)=(1-tA)X_0+t\sum_i a_i e_i e_i^*,\qquad
+ X_b(t)=(1-tA)X_0+t\sum_i b_i e_i e_i^*.
+\]
+They have trace one. Their inverse PT matrices converge to
+$\rho_0\succ0$ and hence are positive and belong to the ball for
+small $t>0$. Complement spectra match, so all first $L-1$
+moments agree, fixed-order differences are $O(t^L)$, and
+negative weight gap is exactly $-t b_1>0$.
+For $L=1$, use $X_a=X_0$ and
+$X_b=(1+t)X_0-t e_1e_1^*$; gap is
+$t(1+\N(\rho_0))$, moment differences $O(t)$, also physical.
+In contrast to Section~3, all binary laws are nondegenerate
+uniformly over $j\geq2$ in this full-rank neighborhood: after
+shrinking it, $|p_j|\leq p_2^{j/2}\leq\kappa^j\leq\kappa^2<1$.
+For $L\geq2$, the nonzero-support spectra agree and tail power
+differences vanish for $j<L$ and are bounded by $2L(Bt)^j$
+for $j\geq L$. Thus the relative entropy divided by $j$ is
+$O(t^{2L})$ uniformly. For $L=1$, the scaled support
+eigenvalues are bounded in absolute value by $\kappa'<1$;
+mean value gives support moment difference at most
+$Djt(\kappa')^{j-1}$ and new-tail difference at most $t^j$.
+Relative entropy divided by $j$ is again $O(t^2)$ uniformly,
+since $j(\kappa')^{2(j-1)}$ is bounded. Taking
+$t=c n^{-1/(2L)}$ and using the cost-weighted adaptive chain
+rule and Le Cam gives the lower. For nullity zero the previous upper uses only separated nonzero
+factors. At a strictly NPT full-rank center, compare $\rho_0$
+with $(1-t)\rho_0+tI/D$. For small $t$ all PT signs persist,
+and if there are $k$ negative roots their negative weight decreases
+by exactly $t(\N(\rho_0)+k/D)$. The two density matrices commute,
+so every $n$-copy measurement is a classical randomization of
+their iid eigenvalue-label experiment, whose relative entropy is
+$O(n t^2)$ by the strictly positive eigenvalues at $\rho_0$.
+Choosing $t=c n^{-1/2}$ gives the matching lower even against
+arbitrary POVMs. This completes the proof.
+
+\end{proof}
+
+An explicit large-nullity example comes from the product curve
+\[
+ a(z)=(1,z,\ldots,z^{d_A-1}),\qquad
+ b(z)=(1,z,\ldots,z^{d_B-1}).
+\]
+Let $T_0$ be the trace-normalized integral of the positive
+rank-one projectors onto $a(z)\otimes b(z)$ on the unit complex
+disk, with uniform area measure. The span is exactly
+$d_A+d_B-1$ dimensional, one independent coefficient vector per
+total degree in $z$. After partial transpose the product vectors
+have entries $z^i\bar z^j$, which are linearly independent
+as polynomials in the real and imaginary parts of $z$.
+The corresponding nonnegative squared-polynomial integral is
+strictly positive for every nonzero test vector. Thus
+$\rho_0=T_0^\Gamma$ is positive definite, separable, and its
+PT nullity equals $(d_A-1)(d_B-1)$. A finite rational complex
+sample spanning both spaces suffices instead of the integral,
+since such points are dense and the spans finite-dimensional.
+With binomially weighted local vectors, the common coherent-spin
+orbit gives a symmetric realization; the polynomial proof above
+does not require representation theory.
+The low-rank PPT theorem of Horodecki et al. \cite{horodecki}
+implies maximality of this nullity for full-rank PPT densities
+in $2\times d_B$: with full local support, rank at most $d_B$
+for the PT would imply a length-$d_B$ product decomposition and
+hence rank at most $d_B$ for the density itself, contradiction.
+No analogous maximality in larger dimensions or for NPT centers
+is required.
+
+\subsection{Local even-only rates for nullity at least three}
+
+\begin{proposition}\label{local-even}
+At the full-rank center of Theorem~\ref{local} with nullity $L\geq3$,
+the even-only binary minimax rate is $\Theta(n^{-1/(4L)})$.
+Fixed even orders $2,4,\ldots,2D$ attain the upper and arbitrary
+adaptive even orders cannot improve it. The upper holds for all
+$L\geq1$; we do not assert sharpness for $L=1,2$.
+\end{proposition}
+\begin{proof}
+In the same small neighborhood, $D-L$ PT roots remain uniformly
+bounded away from zero. For the squared-root characteristic
+polynomial $G_x(s)=\prod_i(s+x_i^2)$, this gives
+$G_x(u^2)\geq c u^{2L}$ on $0<u\leq1$. Hence the log-integral
+comparison of Section~4.1 gives ordinary moment modulus
+$O(\delta^{1/(2L)})$, by scaled integral with exponent $2L>1$;
+the high end contributes $O(\delta)$. Empirical means give
+$n^{-1/(4L)}$ by Jensen.
+
+For $L\geq3$ repeat the exact signed-sum crossing of Section~4.2
+on the length-$L$ kernel list
+$(v,z,-1,\text{distinct positive weights greater than one})$,
+using no further weights for $L=3$. The same derivative sign
+limits and compact path give two lists $a,b$ with identical
+signed sum $A$, matching first $L-1$ squared powers, but
+different absolute sum. No rectangle constraint is needed:
+put these lists on a fixed kernel basis to form
+$T_a,T_b$, and use PT matrices $(1-tA)X_0+t T_a$ and
+$(1-tA)X_0+t T_b$. They have trace one, inverse PT remains
+positive definite near $\rho_0$, and $1-tA>0$ for small $t$
+even if $A$ is nonpositive. The nonzero support spectra match,
+and the negative weight gap is a nonzero constant times $t$.
+Even moment differences vanish below order $2L$, and are
+$O((Bt)^j)$ at all even orders $j\geq2L$. Full-rank uniform
+purity gives nondegenerate bit probabilities for all orders,
+so KL per copy $O(t^{4L})$ uniformly; cost-weighted Le Cam
+with $t=c n^{-1/(4L)}$ gives the lower. This construction
+does not apply when $L=2$, since fixed signed sum and
+second power already determine a two-entry list.
+\end{proof}
+
+\section{Retaining the complete cyclic eigenphase}
+
+The all-order bounds do not depend on discarding the information
+in the cyclic eigenphase. Consider instead a projective measurement
+of the spectral phase of $U_j=C_A C_B^{-1}$, with one outcome for
+each eigenvalue (no further labels within a degenerate projector),
+again on $j$ fresh copies and with total budget $n$.
+
+\begin{theorem}\label{phase}
+The global, pure and full-rank local all-order rates in
+Theorems~\ref{global}, \ref{pure}, \ref{local} remain sharp if each
+binary shot is replaced by the full cyclic eigenphase, with
+arbitrarily adaptive orders subject to the same copy cost.
+This assertion does not extend the even-only binary lower bounds of
+Theorem~\ref{even} to even-order phase records.
+\end{theorem}
+\begin{proof}
+The binary upper protocols can be simulated exactly: at phase
+$2\pi s/j$ return a randomized bit of conditional mean
+$\cos(2\pi s/j)$. It remains to prove the lower bounds.
+
+\paragraph{Fourier coefficients.}
+For $k$ modulo $j$, put $g=\gcd(j,k)$ and $\ell=j/g$, with
+$\gcd(j,0)=j$. The permutation powers decompose the copies into
+$g$ disjoint cycles of length $\ell$, opposite on the two factors.
+By the cyclic trace identity on each cycle,
+\[
+ F_j(k)=\tr(U_j^k\rho^{\otimes j})=p_\ell^g.
+\]
+The identity character gives one. Fourier inversion yields the
+phase law\[P_j(s)=j^{-1}\sum_{k=0}^{j-1}e^{-2\pi i k s/j}F_j(k).\]
+For each divisor $\ell$ of $j$, exactly $\varphi(\ell)\leq\ell$
+characters have that order.
+
+For a pure replicated ket, simultaneous cyclic permutation
+$C_A C_B$ fixes the ket and commutes with $C_A,C_B$.
+Thus $U_j^k$ acts on it as $C_A^{2k}$, and the spectral law
+equals that of the squared cyclic permutation in the reduced
+state with Schmidt spectrum $\lambda^{\otimes j}$. It is supported
+on the cyclic subgroup of order $J=j/\gcd(j,2)$; identify this
+subgroup by its natural phase labels. The Fourier coefficient at
+$k$ modulo $J$ is $S_\ell^{j/\ell}$ where
+$S_\ell=\sum_i\lambda_i^\ell$ and
+$\ell=J/\gcd(J,k)$. The identity coefficient is one,
+and the forbidden phase labels have zero probability for every
+pure state. If $J=1$ the law is deterministic. We use these exact
+coefficients on the common support.
+
+\paragraph{Uniform rare-phase estimate.}
+Both global lower pairs have a dominant entry $a$ of the relevant
+list (PT roots for mixed, Schmidt probabilities for pure)
+in $[1-Ct,1-ct]$, and all tail magnitudes at most $Bt$,
+with fixed positive constants independent of $j$. Let $b$ be the
+dominant entry of the other list and similarly bound its tails.
+Let $s_\ell=a^\ell+\sum_{\rm tail}x_i^\ell$ be a list power;
+write $s'_\ell$ for the other list. For mixed set $J=j$, and
+for pure use the subgroup just described, so always $j/J\in\{1,2\}$.
+For every $\ell\geq2$ we have
+$|s_\ell|\leq e^{-c_1\ell t}$ for small $t$: the relative tail
+bound is $C(Bt/a)^\ell\leq C(2Bt)^\ell\leq C't^2$,
+absorbed in $a^\ell$'s exponential decay. Moreover
+$s'_\ell\geq b^\ell(1-C't^2)>0$.
+
+For nonidentity characters, of order $\ell\mid J$, compare
+$s_\ell^{j/\ell}$ with $a^j$. Their residual coefficient
+$r_\ell(a)=s_\ell^{j/\ell}-a^j$ obeys the uniform telescoping bound
+\begin{equation}\label{residual-phase}
+ |r_\ell(a)|\leq C (j/\ell)(B_1t)^\ell e^{-c_1jt},
+\end{equation}
+where replacing $B$ by a larger fixed $B_1$ absorbs
+$e^{c_1\ell t}$. The same estimate holds for $b$.
+The phase law is therefore the mixture
+$M_a=a^j\delta_0+(1-a^j)\operatorname{Unif}_J$
+plus a signed residual with identity coefficient zero.
+Writing $w=\min(jt,1)$, we have $1-a^j\asymp w$,
+and by summing \eqref{residual-phase} over divisors with multiplicity
+$\varphi(\ell)\leq\ell$, the pointwise residual is at most
+$C jt^2 e^{-c_1jt}/J$. Compared with $w/J$, its ratio is $O(t)$,
+uniformly in $j$. Hence both phase laws $P,Q$ have
+$Q(s),P(s)\geq c_2 w/J$ at every label on the common support.
+At phase zero one also has the stronger bound
+\[
+ Q(0)\geq b^j e^{-C_2 jt^2}.
+\]
+Indeed each nonidentity coefficient is
+$(s'_\ell)^{j/\ell}\geq b^j(1-C't^2)^{j/\ell}
+\geq b^j e^{-C_2 jt^2}$ and the identity coefficient is one;
+average at phase zero. This does not require the dominant PT
+root to be the weight of a product component in the density.
+
+\paragraph{Cost-weighted relative entropy.}
+Orient the pair with $b\geq a$. Suppose $|a-b|\leq Ct^m$
+and $s_\ell=s'_\ell$ for $2\leq\ell<\ell_0$, where $m\geq1$,
+$\ell_0\geq2$ are fixed. If $a=b$, the mixture shift vanishes.
+
+The low-order residual differences are exactly $-(a^j-b^j)$,
+and their number is bounded by the constant
+$\sum_{2\leq \ell<\ell_0}\varphi(\ell)$. For higher-order characters apply
+\eqref{residual-phase} to both. Since
+$|a^j-b^j|\leq C j t^m b^{j-1}$,
+\[
+ \sum_{k\ne0}|\Delta r(k)|^2
+ \leq C j^2 e^{-c_3jt}(t^{2m}+t^{2\ell_0}),
+\]
+with the first term absent if $a=b$.
+By Parseval, the squared norm in phase coordinates of the
+residual difference is $J^{-1}\sum|\Delta r(k)|^2$.
+Use the floor $c_2w/J$ in the chi-squared divergence.
+The resulting residual contribution divided by copy cost $j$
+is $O(t^{2m-1}+t^{2\ell_0-1})$, since
+$j e^{-c_3jt}/\min(jt,1)\leq C/t$.
+For the mixture difference put $d=a^j-b^j$. Nonzero phase
+entries differ by $-d/J$, contributing at most $Cd^2/w$ to
+chi-squared. At zero the difference $d(1-1/J)$ contributes
+at most $d^2 b^{-j} e^{C_2jt^2}\leq Cj^2 t^{2m}
+b^{j-2} e^{C_2jt^2}$. For small $t$, the latter exponential factor
+is absorbed into the decay of $b^{j-2}$. Dividing by $j$,
+both contributions are $O(t^{2m-1})$. Splitting full differences
+using $(u+v)^2\leq2u^2+2v^2$ and bounding KL by chi-squared thus
+gives the uniform per-copy relative entropy
+\begin{equation}\label{phase-kl}
+ \mathrm{KL}(P_j\|Q_j)/j\leq C(t^{2m-1}+t^{2\ell_0-1}),
+\end{equation}
+or only the latter term when $a=b$.
+
+\paragraph{Apply to the global witnesses.}
+The physical mixed lower pair from Section~3 has dominant
+root difference $O(t^{D-1})$, exact matching through order $D-1$,
+and gap $\Theta(t)$ in $E$. Take $m=D-1,\ell_0=D$ in
+\eqref{phase-kl}; the adaptive cost-weighted KL bound and Le Cam
+give the same $n^{-1/(2D-3)}$ lower. For the pure tail pair of
+Section~\ref{pure-section} with $r\geq3$, dominant Schmidt weights
+agree and the first $r-2$ Schmidt powers match. Take
+$\ell_0=r-1$, with zero baseline difference; per-copy KL is
+$O(t^{2r-3})$ and gap $\Theta(\sqrt t)$. For $r=2$ the two
+Schmidt lists have dominant difference $t$ and use
+$m=1,\ell_0=2$ in the same bound. This proves the pure lower.
+
+\paragraph{Full-rank local case.}
+On the small full-rank neighborhood of Section~\ref{local-section},
+$\|X\|_2\leq\kappa<1$. Each nonidentity character has magnitude
+$|p_\ell|^{j/\ell}\leq\kappa^j$, so phase probabilities are
+at least $(1-(j-1)\kappa^j)/j\geq1/(2j)$ for all sufficiently
+large $j$. For the finitely many small $j$, each phase
+projector is nonzero: a single $A$ excitation at one copy with
+all other basis factors fixed gives an orbit of $j$ mutually
+orthogonal vectors, the regular cyclic representation.
+Full-rank density gives strictly positive probability of each
+projector, uniformly on the compact small neighborhood.
+Thus for all orders there is a uniform floor $c/j$.
+Parseval bounds KL per copy by
+$(C/j)\sum_{k\ne0}|\Delta(p_\ell^{j/\ell})|^2$.
+For $L\geq2$ the previous local lower pair has matching support
+spectra, and tail moment differences zero for $\ell<L$ and
+bounded by $2L(Bt)^\ell$ otherwise. Telescoping powers contributes
+factor $g\kappa^{\ell(g-1)}$ uniformly bounded for
+$g\geq1,\ell\geq2$, giving $O(t^{2L})$ per copy.
+For $L=1$ the scaled support roots satisfy absolute bound
+$\kappa'<1$; differences are at most
+$C\ell t(\kappa')^{\ell-1}+t^\ell$. Multiplying by the
+telescoping factor gives at most $Cjt(\kappa')^{j-1}+Ct^\ell=O(t)$,
+so $O(t^2)$ per copy. The cost-weighted chain rule and Le Cam
+give the local rate. These arguments apply to the common protocol
+on identical independent seed and deterministic action rules
+conditional on history; choice of order contributes no extra
+entropy, and stopping is padded by deterministic outputs.
+\end{proof}
+
+Full eigenphase at an even order can expose powers involving odd
+divisors (for example $p_3^2$ at order six). Thus the even-only
+binary model of Theorem~\ref{even} is genuinely different.
+We do not extend its lower bound to that larger even-phase
+experiment.
+
+\section{Calibrated binary readout noise}\label{noise-section}
+
+This section returns to the single-bit architecture, and imposes
+an independent known symmetric flip probability
+$\epsilon\in(0,1/2)$ on each reported bit. With
+$\eta=1-2\epsilon>0$, the observed mean is $\eta p_j$ and
+failure probability $\epsilon+\eta q_j$. The copy cost is still $j$.
+No such noise assumption is made for the full-phase result.
+
+\begin{theorem}\label{noise}
+At fixed $\epsilon$ and dimensions, under this noisy binary
+experiment the sharp minimax rates are as follows:
+\begin{center}
+\begin{tabular}{ll}
+\hline
+Class and allowed orders & Expected absolute error\\
+\hline
+All mixed and pure, all orders & $\Theta(n^{-1/(2D-2)})$\\
+Mixed, even orders ($D\geq6$) & $\Theta(n^{-1/(4D-4)})$\\
+Two-qubit mixed, even orders & $\Theta(n^{-1/8})$\\
+Pure rank at most $r\geq3$ & $\Theta(n^{-1/(4r-4)})$\\
+Pure rank at most two, arbitrary orders & $\Theta(n^{-1/2})$\\
+Pure rank at most two, fixed sufficient menu & $\Theta(n^{-1/4})$\\
+Full-rank local center, nullity $L\geq1$, all orders
+& $\Theta(n^{-1/(2L)})$\\
+Full-rank local center, even orders $L\geq3$ & $\Theta(n^{-1/(4L)})$\\
+\hline
+\end{tabular}
+\end{center}
+Here ranks refer to maximum possible Schmidt rank. Except for the
+adaptive pure rank-two upper, fixed sufficient menus from the ideal
+experiment attain the rates. The lower bounds for arbitrary orders
+include adaptive order choice; the rank-two fixed-menu lower is only
+for that restricted experiment. At a strictly NPT full-rank
+nullity-zero center the rate remains root-$n$; near a strict PPT
+center risk is zero.
+\end{theorem}
+
+\subsection{Ordinary moment upper moduli}
+
+Corrected empirical means (divide by $\eta$), over fixed menus,
+have expected maximum ordinary moment error
+$O_{\epsilon,D}(n^{-1/2})$.
+Clip to allowed power ranges and fit on the compact physical
+state class. Thus the ordinary moment discrepancy of fit and truth
+is of that order. The global all-order modulus follows from \eqref{imag}: using
+one large root gives denominator $u^{D-1}/D$ for $u\leq1$.
+The log integral thus gives $O(\delta^{1/(D-1)})$. For even moments, the squared polynomial
+denominator is at least $u^{2D-2}/D^2$, giving
+$O(\delta^{1/(2D-2)})$. For two qubits repeat the physical
+proof in Section~4.3 with $h=\delta^{1/4}$:
+if $q\geq h$ and $s\geq h$, \eqref{d4gap} gives
+$O(\delta/h^3)=O(h)$, and for $s<h$ the $B$ comparison
+gives $O(\delta/h+h)=O(h)$. Small $q$ is trivial.
+The pure deterministic modulus of Theorem~\ref{pure} and
+local modulus of Theorem~\ref{local} apply unchanged.
+Proposition~\ref{local-even} also has unchanged rate under this
+fixed noisy channel: the ordinary moment upper remains the same,
+and the full-rank lower is preserved by data processing.
+Jensen gives all stated
+fixed-menu upper rates. The rank-two pure class requires the
+separate adaptive improvement below. No relative-noise model
+is imposed here.
+
+\subsection{Lower bounds with equal dominant weights}
+
+The observed probabilities lie in $[\epsilon,1-\epsilon]$, so
+per-shot relative entropy is $O_\epsilon(|\Delta p_j|^2)$.
+For unbounded order it matters that no amplification of a dominant
+root difference defeats this estimate. Use the mixed tail polynomial
+$f(w)=\prod_{i=1}^{D-1}(w-a_i)$ from Section~3.1, with one zero
+and distinct positive remaining roots. Choose a small constant
+perturbation $f+h$ with one negative and remaining simple positive
+roots $b_i$, common first $D-2$ powers and hence common sum $A$.
+Unlike \eqref{collision}, append the \emph{identical} dominant
+root $1-tA$ to tails $t a_i,t b_i$. Both spectra are physically
+realized by the same local rectangle or explicit two-qubit X-state
+as in Sections~3.2--3.3. Their negativity gap is $\Theta(t)$,
+moments agree below $D-1$, and for every $j\geq D-1$
+$|\Delta p_j|\leq2(D-1)(Bt)^j$. Hence noisy KL per copy
+is $O(t^{2D-2})$ uniformly all orders. The cost-weighted adaptive
+chain and Le Cam with $t=c n^{-1/(2D-2)}$ give the matching lower.
+
+For two qubits an exact rational noisy witness uses tails
+\[(0,3,4),\qquad (-2/67,210/67,261/67),\]
+with common sum 7 and squared sum 25. Appending $1-7t$ to their
+$t$-scaled versions gives the same two-qubit X-state positivity
+conditions for $0<t\leq1/100$, since $c\geq3$, $d+q\leq4$, and
+\[(1-7t)tc-t^2(d+q)^2/4>0.\]
+Their gap is $\Theta(t)$,
+all-order differences vanish at $p_2$ and have size at most
+$6(4t)^j$ for $j\geq3$, matching the all-order noisy exponent
+$n^{-1/6}$. For even orders the differences begin at $j=4$,
+matching $n^{-1/8}$.
+
+For even $D\geq6$, reuse the signed-tail crossing of Section~4.2
+with common dominant and matching powers through $2D-4$;
+uniform noisy KL per copy is $O(t^{4D-4})$. For $D=4$ reuse the
+two physical tail triples in Section~4.3, yielding $O(t^8)$.
+Both negativity gaps are $\Theta(t)$, proving the two even rates.
+For promised pure $r\geq3$, reuse the same positive-tail collision
+of size $m=r-1$. The common dominant eliminates amplification,
+and even differences vanish when $k<m$ and otherwise are bounded
+by $4m(Bt)^k$ at $j=2k$; odd differences vanish when $j<m$
+and otherwise are bounded by $2m(Bt)^j$. Thus noisy KL per copy
+is $O(t^{2r-2})$ uniformly and the gap $\Theta(\sqrt t)$ gives
+$n^{-1/(4r-4)}$. The local all-order lower from
+Theorem~\ref{local} already had a nondegenerate probability floor,
+so the noisy channel can only reduce its KL. Finally, for pure
+rank two and a fixed finite menu, the lists
+$(1-t,t),(1-2t,2t)$ have all fixed-order differences $O_J(t)$,
+so KL per copy is $O_J(t^2)$ and the $\Theta(\sqrt t)$ gap
+gives the fixed-menu lower $n^{-1/4}$. This last estimate is not
+uniform over orders.
+
+\subsection{Adaptive pure rank-two exception}
+
+Let $t\in[0,1/2]$ be the smaller Schmidt probability, so
+$E(t)=\log(1+2\sqrt{t(1-t)})\leq2\sqrt t$.
+The even order $2k$ has ideal mean
+$p(k,t)=((1-t)^k+t^k)^2$, decreasing in $t$. Orders of scale
+$1/t$ compensate the fixed readout noise by amplifying this mean
+difference. We specify an adaptive procedure to do so at true copy
+cost. The ideal rank-two root-$n$ lower survives by data processing.
+
+Set $M=\lceil200/\eta^2\rceil$ and let $K$ be the largest dyadic
+integer at least 2 with $K\leq n/(32M+16)$ (for smaller budgets
+return zero). Thus $K\asymp_\eta n$. Search $k=2,4,\ldots,K$,
+at each tested level using $m_k=\lceil M(1+\log(K/k))\rceil$
+noisy shots of order $2k$. Stop at the first level with corrected
+empirical mean at most $3/5$; if none, return zero. The
+deterministic search cost is at most
+\[
+ 2K(2M+2M\log2+2)\leq(8M+4)K\leq n/4.
+\]
+When $kt\leq1/16$, Bernoulli's inequality gives
+$p(k,t)\geq(1-kt)^2>4/5$; when $kt\geq1$, $k\geq2$,
+$p(k,t)\leq(e^{-1}+1/4)^2<2/5$.
+Hoeffding's inequality for independent fresh bits in $[-1,1]$
+at a tested clear scale bounds the conditional wrong-decision
+probability by $2\exp(-m_k\eta^2/50)\leq(k/K)^2$.
+
+Given selected $k$, use fresh remaining samples to estimate on
+$I_k=[1/(16k),\min(2/k,1/2)]$. For $k\geq8$ take
+$\lfloor n/(4k)\rfloor$ order-$2k$ samples, project corrected
+mean onto the range of $p(k,\cdot)$ on $I_k$ and invert.
+For $k=2,4$ take $\lfloor n/8\rfloor$ order-4 samples and
+invert $p(2,t)$ on $I_k$ (equivalently in variable $t(1-t)$).
+Return the resulting physical $E$. The total cost is at most
+$3n/4$. At a correct scale $t\in I_k$, for $k\geq8$ we have
+$t\leq1/4$ and
+\[
+ |\partial_t p(k,t)|=
+ 2k[(1-t)^k+t^k][(1-t)^{k-1}-t^{k-1}]\geq c_0 k,
+\]
+using $(1-t)^k\geq e^{-kt/(1-t)}$ and $t/(1-t)\leq1/3$.
+Also $|E'(t)|\leq C\sqrt k$ on $I_k$, so the map from projected
+mean to $E$ is $C/\sqrt k$-Lipschitz. The expected mean error
+$O_\eta(\sqrt{k/n})$ gives root-$n$ error. For $k=2,4$,
+$t\geq1/64$; the same root-$n$ bound follows from
+$p(2,t)=(1-2u)^2$, $u=t(1-t)$, whose derivative in $u$ has
+magnitude at least two on $[0,1/4]$, and $E(u)$ Lipschitz
+away from zero.
+
+Early false stops $kt<1/16$ have error at most $C k^{-1/2}$
+with probability at most $(k/K)^2$ each, so summing dyadic
+scales gives $O(K^{-1/2})$. When $Kt<1$, any non-early stop
+is at a correct scale; no stop has error $O(K^{-1/2})$.
+Otherwise let $k_*$ be first dyadic $kt\geq1$; then
+$1\leq k_*t\leq2$. Non-early stops through $k_*$ are correct.
+Any later stop or absence of stop requires a wrong continuation
+at $k_*$, probability at most $(k_*/K)^2$. Its error is
+at most $C\sqrt t$, hence its expected contribution at most
+$C K^{-1/2}(Kt)^{-3/2}\leq C K^{-1/2}$.
+The fresh main estimation at all correct scales integrates to
+the uniform root-$n$ error. This proves the noisy adaptive
+rank-two upper. The model is a known independent binary flip:
+unknown calibration, copy losses, or nonbinary readout channels
+are not covered. At $\epsilon=1/2$ all information in these bits
+vanishes, giving nonvanishing minimax risk for a nonconstant
+target.
+
+\section{Explicit estimators and numerical implementation}
+
+The compact-fitting estimators used in the minimax arguments
+can be replaced by finite polynomial calculations. We describe
+constructive alternatives in fixed dimension; the analytic
+estimator and risk proofs are written, not end-to-end machine
+verified. The all-order and even-only lower bounds are unchanged.
+
+\subsection{Clipped polynomial integrals}
+
+Empirical powers from independent fixed allocations determine
+a bounded real monic polynomial by Newton recurrence, without
+requiring it to have real roots. For signed roots use $P(iu)$
+and normalize its magnitude by $u^D$; for squared roots use
+$G(u^2)=\prod_i(u^2+x_i^2)$ and normalize by $u^{2D}$.
+For pure Schmidt probabilities instead use
+$G(u^2)=\prod_i(u^2+\lambda_i)$, degree $r$ in $u^2$.
+Construct $\widehat P,\widehat G$ from empirical powers, clipped
+first to bounded permitted ranges. For Schmidt powers take
+positive square roots of the clipped even powers
+$p_{2k}\in[r^{2(1-k)},1]$; these maps are uniformly Lipschitz
+at fixed $r$. The first signed or Schmidt power is known exactly.
+For all these Newton coefficients, the maximum coefficient
+error $\Delta$ is bounded by a constant times the maximum
+power error.
+
+In the integral for the respective trace norm or Schmidt
+square-root sum, replace the polynomial magnitude by its maximum
+with a positive floor $v(u)$. If the true magnitude is at least
+$v(u)$, then
+\[
+ \big|\log\max(v,|\widehat F|)-\log |F|\big|
+ \leq\log(1+|\widehat F-F|/v).
+\]
+Indeed taking the maximum contracts the magnitude error relative
+to the true magnitude, and the smaller argument of the two
+logarithms is at least $v$. For $0<u\leq1$, coefficient error
+bounds the polynomial difference by $C\Delta$.
+For $u>1$, use the monic leading magnitude as floor
+($u^D$, $u^{2D}$, or $u^{2r}$). In the signed case compare
+squared moduli: for any bounded real monic coefficient vector
+of degree $d$, $|P(iu)|^2$ is even monic in degree $2d$,
+so the difference of squared moduli is $O(\Delta u^{2d-2})$.
+The same high-end bound for the normalized log follows directly
+for the squared and Schmidt polynomials.
+The comparison error integral on $[1,\infty)$ is $O(\Delta)$.
+For a valid low floor $c u^k$, $k>1$, Jensen and the scaled
+log-integral yield expected error
+$O((\mathbb E\Delta/c)^{1/k})$ when $c$ fixed or conditionally
+specified by an independent pilot; for $k=0$ use the linear bound.
+After integration with the corresponding factor $2/\pi$ or
+$1/\pi$, clip the estimate to its physical range and take the
+logarithm (twice the logarithm for the pure sum).
+Clipping controls all exceptional pilot events and contracts error.
+
+\subsection{Ideal rare-outcome pilots}
+
+For general signed and squared spectra let $b$ denote the
+second largest magnitude. In fixed finite menus the variance of
+each binary moment mean is at most $C_D b$ divided by the
+sample count, since a small $b$ forces a positive dominant
+entry $1-O_D(b)$; large $b$ is trivial. Also $E\leq C_D b$
+by the same dominant-root comparison and boundedness.
+The following table gives pilot diagnostic $T$, threshold $t_0$,
+and a valid low floor on the high pilot branch. For pure states
+use $s=1-\lambda_{\max}$ instead of $b$.
+\begin{center}
+\begin{tabular}{lll}
+\hline
+Architecture & Pilot $T$, threshold $t_0$ & Low floor $v(u)$\\
+\hline
+Signed mixed & $p_2^3-p_3^2$, $\tau^2$ &
+$\sqrt{\widehat T/(10(D-1))}\,u^{D-2}/D$\\
+Even mixed, $D\geq6$ & $p_2^2-p_4$, $\tau^2$ &
+$\widehat T u^{2D-4}/(4D^3)$\\
+Pure $r\geq3$ & $1-p_4$, $\tau^2$ &
+$\widehat T u^{2r-4}/[8r(r-1)]$\\
+\hline
+\end{tabular}
+\end{center}
+Here $\tau$ is the desired statistical rate for the architecture.
+Take independent pilot and main samples from fixed positive
+fractions of the copy budget; if $\widehat T\leq t_0$ return zero,
+otherwise use the displayed floor in the integral.
+For signed mixed,
+\[
+ 2b^2/D^3\leq p_2^3-p_3^2\leq5(D-1)b^2.
+\]
+The lower follows from Cauchy $p_3^2\leq p_2p_4$,
+$p_2\geq1/D$ and largest magnitude $a\geq1/D$:
+$p_2(p_2^2-p_4)\geq2b^2/D^3$.
+For the upper remove a largest root, with tail square sum
+$w\leq(D-1)b^2$. The differences of $p_2^3$ and $p_3^2$
+from $a^6$ are bounded by $3w$ and $2w$, respectively.
+For even mixed,
+$2b^2/D^2\leq p_2^2-p_4\leq2(D-1)b^2$
+by expanding pair products and removing the largest root.
+For pure, $s\leq1-p_4\leq4s$ by the largest Schmidt weight,
+and moment variance $O_r(s)$ before averaging.
+
+Use the good pilot event
+$|\widehat T-T|\leq\frac14\max(T,t_0)$.
+For both mixed cases the diagnostic mean-square error is
+$O_D(b/n)$, so Chebyshev bounds the bad event by
+$O_D(1/(n\tau^3))=O_D(\tau)$ at the indicated rates,
+using $T\asymp b^2$. On the good low branch $b=O(\tau)$.
+On the good high branch $b\geq c_D\tau$ and
+$\widehat T\leq4T/3$, so the stated floors are valid from two
+selected roots, exactly as in Sections~2 and 4.1.
+The independent main coefficient error satisfies
+$\mathbb E\Delta\leq C_D\sqrt{b/n}$.
+Hence the two conditional integrated errors are bounded by
+\[
+ C_D[(n^{-1/2} b^{-1/2})^{1/(D-2)}+\sqrt{b/n}],\quad
+ C_D[(n^{-1/2} b^{-3/2})^{1/(2D-4)}+\sqrt{b/n}],
+\]
+respectively, each $O_D(\tau)$ on the relevant high branch.
+For pure use $s$ and $t_0=\tau^2$; bad probability
+$O_r(1/(n\tau^2))=O_r(\tau)$ for $r\geq3$, and the good
+low branch gives $E\leq2\sqrt{(r-1)s}=O_r(\tau)$.
+On the high branch $s\geq c_r\tau^2$,
+$G(u^2)\geq s u^{2r-4}/[r(r-1)]$ and
+$\mathbb E\Delta\leq C_r\sqrt{s/n}$. The comparison gives
+$C_r[(n^{-1/2}s^{-1/2})^{1/(2r-4)}+\sqrt{s/n}]=O_r(\tau)$.
+For pure rank two a direct order-four estimator suffices:
+clip the empirical failure frequency to $[0,3/8]$, set
+$\widehat u=(1-\sqrt{1-2\widehat q_4})/2$, and output
+$\log(1+2\sqrt{\widehat u})$. The square-root probability
+bound in the proof of Theorem~\ref{pure} gives root-$n$ risk.
+All returned values are bounded on bad pilot events.
+
+For local full-rank signed estimation, known separation $g>0$
+of the nonzero PT roots yields low floor $g^{D-L}u^L$,
+which attains the local rate for $L\geq2$; for $L=0$ use
+constant floor. For $L=1$, choose a fixed small symmetric
+bracket containing the unique near-zero root and no other root,
+with nonzero factor bounded below. Empirical characteristic
+coefficients within a sufficiently small fixed error preserve
+opposite endpoint signs. Bisect the empirical polynomial to
+root accuracy $O(n^{-1/2})$, allowing any root in the bracket:
+by the true nonzero-factor lower, the resulting root differs
+from the true one by $O_g(\Delta+n^{-1/2})$. Synthetic
+division removes it, with quotient coefficient error of
+the same order. Estimate the quotient's absolute-root sum
+using a constant low floor and add the removed root's magnitude.
+Bad coefficient events have probability $O(n^{-1})$, so
+bounded output there is harmless. This avoids a logarithmic
+loss from integrating the single small factor. If empirical bracket signs do not oppose, return zero (the
+good event rules this out); accept a zero endpoint directly.
+In the local even-only class, the squared polynomial low floor
+$g^{2(D-L)}u^{2L}$ proves the rate of
+Proposition~\ref{local-even} without a pilot.
+
+\subsection{Constructive two-qubit even estimators}
+
+For ideal even-only two qubits take an independent pilot
+$\widehat T=1-\widehat p_4$, $A=1-a$, and threshold
+$\tau=n^{-1/7}$. Since $a$ is largest absolute root by the
+physical inequality $q\leq y$, $a^4\leq p_4\leq a^2 p_2\leq a^2$,
+so $A\leq T\leq4A$. Moment variances before averaging are
+$O(A)$ and the pilot good event with threshold $\tau$ has
+bad probability $O(1/(n\tau))=O(\tau)$.
+On the small branch $\widehat T\leq\tau$, estimate
+$q$ by $\sqrt{(\widehat B)_+}$ clipped to $[0,1/2]$.
+By the small-$A$ identity in Section~4.3,
+$|\sqrt{B_+}-q|\leq C A$ (divide squared error by $q$ when
+$q>A$, otherwise both $O(A)$), and the empirical square-root
+error is at most $\sqrt{|\widehat B-B|}$. Independent main
+means give expected $q$ error $O(A+(A/n)^{1/4})=O(\tau)$
+on the good low branch.
+On the high branch $A\geq c\tau$, use the exact quadratic
+inversion
+\[
+ W=(e_2+B)^2-B^2-C=(e_2-e_3)^2,\qquad
+ e_4=e_2+B-\sqrt W,\quad e_3=e_4-B,
+\]
+with positive part on empirical $W$. The physical denominator
+$e_2-e_3\geq A/8$ selects the indicated root, and gives
+expected coefficient error $O(1/\sqrt{nA})$ after inversion.
+Use signed polynomial integral with floor $u^3/4$.
+Its expected error $O((nA)^{-1/6}+(nA)^{-1/2})=O(\tau)$.
+This is constructive without a physical feasibility fit.
+
+In the fixed noisy experiment correct and clip means by $\eta$
+as before; coefficient error $O_\epsilon(n^{-1/2})$ in expectation
+and mean square $O_\epsilon(n^{-1})$ remove the need for rare pilots.
+The signed mixed, even mixed and pure $r\geq3$ integrals use
+deterministic low floors $u^{D-1}/D$, $u^{2D-2}/D^2$ and
+$u^{2r-2}/r$, yielding exactly the corresponding noisy rates.
+Local floors and single-root procedure are unchanged.
+For noisy two-qubit even estimation let $\tau=n^{-1/8}$,
+compute empirical $\widehat W$ as above, and use
+$\sqrt{(\widehat B)_+}$ clipped if $\widehat W\leq\tau^2$.
+On event $\delta\leq c\tau^2$ for sufficiently small fixed $c$,
+where $\delta$ is the maximum corrected moment error, the
+$W$ error is at most $\tau^2/2$ and $e_2-e_3\asymp A$:
+the upper $e_2-e_3\leq3A$ follows from its explicit NPT
+formula in Section~4.3 or $e_2\leq aA+A^2/2$ for PPT.
+The small branch therefore has $A=O(\tau)$ and $O(\tau)$
+error. Otherwise $A\geq c'\tau$ and quadratic inversion
+gives coefficient error $\Delta\leq C\delta/\tau$.
+On a grid of $u\in[0,1/2]$ of mesh at most $\tau$, take the
+largest $u$ with $\widehat P(-u)\leq0$ (or zero).
+For NPT, $P(-u)=(u+a)(u+y)(u+z)(u-q)$,
+so $|P(-u)|\geq u^2|u-q|/4$, with negative sign for $u<q$;
+for PPT $P(-u)\geq u^3/4$, $q=0$.
+Uniform polynomial error $O(\Delta)$ on the grid then gives
+$|\widehat q-q|\leq C(\Delta^{1/3}+\tau)$:
+beyond distance $H=(C'\Delta)^{1/3}$ above $q$, with $u\geq H$,
+the observed polynomial sign is positive, while a grid point
+between $q-H-\tau$ and $q-H$ has negative sign if $q\geq2H+\tau$.
+The other cases are trivial by the grid's lower endpoint.
+If $\Delta=0$ only discretization matters.
+Taking expectations gives $O((n^{-1/2}/\tau)^{1/3}+\tau)=O(\tau)$.
+Bad event probability is $O(1/(n\tau^4))=O(n^{-1/2})$,
+harmless after clipping. This provides a finite grid estimator
+for the noisy two-qubit improvement. For pure rank two with fixed noisy order four, the ideal direct
+formula applies to the corrected failure frequency clipped to
+$[0,3/8]$; its square-root modulus and corrected mean error
+yield $n^{-1/4}$. The noisy adaptive rank-two estimator is
+already explicit in Section~\ref{noise-section}.
+
+\subsection{Finite quadrature and costs}
+
+For completeness these clipped integrals have a simple deterministic
+finite evaluation rule. Denote the target rate by $\tau$ and the
+normalized log integrand by $f(u)$.
+All coefficients are bounded at fixed dimensions, including
+on bad pilot events; the chosen nonzero low floor coefficient
+is bounded below by a fixed multiple of a power of $n^{-1}$.
+Thus $|f(u)|\leq C(1+\log n+|\log u|)$ for $0<u\leq1$.
+Discard $[0,1/n]$ with error $O((1+\log n)/n)=O(\tau)$.
+On $u\geq1$, monicity and high floor imply $0\leq f(u)\leq C/u^2$,
+so truncate beyond $U=O(\tau^{-1})$ with error $O(\tau)$.
+The squared magnitude is a real polynomial of bounded degree,
+hence has a bounded number of monotone intervals. On each,
+taking maximum with the nondecreasing monomial floor gives at
+most two monotonic pieces (one possible switch if decreasing).
+The resulting logarithm has total variation
+$O_D(1+\log n)$ between the two truncations, including
+subtraction of the normalization logarithm; split at one
+to accommodate the floor change.
+Riemann quadrature of mesh $O_D(\tau/(1+\log n))$
+has error bounded by mesh times total variation, i.e. $O(\tau)$.
+There are $O_D(\tau^{-2}(1+\log n))$ nodes, each evaluated
+by finite polynomial arithmetic and logarithm. A degree-$D$
+Newton recurrence costs $O(D^2)$ arithmetic operations, and
+Horner evaluation $O(D)$ per node.
+Including readout accumulation, the arithmetic count at fixed
+dimension is $O_D(n+D^2+D\tau^{-2}(1+\log n))$.
+The simple grid and rank-two direct cases fit within this bound;
+the adaptive rank-two noisy search has the explicit copy cost
+already proved. For rational calibrated parameters one can use
+dyadic thresholds within constant factors, rational node grids,
+bounded-power comparisons, rational bisection for square roots,
+and convergent logarithm series after range reduction.
+Approximate coefficient errors $O(1/n)$ in the clipped integral
+cases are absorbed in the existing bounds; normalized logs
+computed to $O(\tau^2)$ on length $O(1/\tau)$ preserve
+$O(\tau)$ accuracy. Constants and precision depend on the
+fixed dimension and local neighborhood or calibration, not on
+unknown state. No dimension-uniform efficiency is asserted.
+
+\section{A strict gap from physical inverse realizability}
+
+The global upper can safely relax to $\mathcal X_D$ but that
+relaxation need not give the sharp feasible interval for particular
+moment data. We exhibit this strictly in $2\times3$, including a
+neighborhood of full-rank physical data. In $2\times2$ the complete
+physical inverse theorem is already known \cite{dou}.
+
+\begin{proposition}\label{gap}
+There is a nonempty open set of $2\times3$ physical $(p_2,p_3,p_4)$
+values for which the physical maximum of $\N$ is strictly less than
+the maximum in the equal-six-weight signed spectral relaxation,
+even imposing $-1/2\leq x_i\leq1$, at most two negative entries,
+and $\sum(-x_i)_+\leq1/2$. On concrete full-rank data the physical
+maximum is less than $.402$ while the relaxed maximum exceeds $.408$.
+\end{proposition}
+\begin{proof}
+Start with pure Schmidt probabilities $a=4/5,b=1/5$, and
+$c=\sqrt{ab}=2/5$. Nonzero PT roots are $a,b,c,-c$, with
+polynomial
+$P(z)=z^4-z^3+(4/25)z-16/625$.
+At $t=1/100$ form $Q(z)=P(z)+t^2(z^2-z)+t^4$.
+The polynomial $(z^2-t^2)Q(z)$ has the same coefficients in
+degrees $6,5,4,3,2$ as $z^2P(z)$, so first four powers match.
+Exact rational substitution gives opposite signs of $Q$ at
+each pair $a\pm1/1000,b\pm1/1000,c\pm1/1000,-c\pm1/1000$.
+Thus all four distinct roots lie in these separate intervals;
+along with $\pm t$ the signed spectrum has negativity in
+$(.409,.411)$ and meets the asserted elementary constraints.
+The shared moments are $p_2=1,p_3=13/25,p_4=(17/25)^2$.
+Every actual density with $p_2=1$ is pure, and a pure qubit--qudit
+state has negativity $\sqrt{(1-p_3)/3}=.4$ here.
+
+For the full-rank extension we first record a dimension-independent
+qubit inequality. Put $\epsilon=1-p_2$ and choose a pure top
+eigenprojector $\psi$ of the density. Then
+$\|\rho-\psi\|_1=2(1-\lambda_{\max})\leq2\epsilon$.
+By Hilbert--Schmidt isometry of PT and telescoping the trace
+of the cube, $|p_3(\rho)-p_3(\psi)|\leq6\epsilon$:
+each remaining two-factor product has Hilbert--Schmidt norm at
+most one. The induced trace-norm bound for partial transpose
+on a qubit is two; indeed a rank-one ket-bra has PT trace norm
+equal to the product of the sums of Schmidt coefficients of
+the two kets, bounded by twice the product of their norms,
+and sum over a singular value decomposition. Thus
+$|\N(\rho)-\N(\psi)|\leq2\epsilon$. Using the pure
+formula gives the physical bounds
+\begin{equation}\label{qubit}
+ \max\left(0,\sqrt{\frac{(1-p_3-6\epsilon)_+}{3}}-2\epsilon\right)
+ \leq\N(\rho)\leq
+ 2\epsilon+\sqrt{\frac{1-p_3+6\epsilon}{3}}.
+\end{equation}
+The upper radicand is nonnegative for physical data.
+
+Depolarize the pure source by $u=9999/10000$:
+$\rho_u=u\psi+(1-u)I/6$. Shift both spectra affinely by
+$x\mapsto ux+(1-u)/6$; first four powers still match by the
+binomial theorem. Now
+$1-p_2=(5/6)(1-u^2)<1/6000$ and
+$|p_3-13/25|<1/1000$. The rational data and the squared
+positive inequality in \eqref{qubit} give the physical upper
+$<.402$; the shifted comparator still has two negatives with
+total $>u(.409)-2(1-u)/6>.408$, and below $.5$.
+All these checks are exact rational arithmetic.
+
+Finally, the comparator has distinct roots and the derivative
+of the first-four-power map has rows $(j x_i^{j-1})_i$,
+independent by Vandermonde. Its restriction to trace-one lists
+gives an open neighborhood of the moment triple, retaining strict
+negativity and the elementary spectral inequalities.
+The physical upper in \eqref{qubit} is continuous there.
+The full-rank source $\rho_u$ permits an arbitrarily small
+trace-preserving Hermitian perturbation whose PT has simple
+spectrum, since simple Hermitian spectra are dense and PT is
+a linear involution. At this nearby point, varying the PT
+eigenvalues at fixed eigenbasis preserves strict inverse-PT
+positivity, and the same Vandermonde argument produces an open
+set of physical triples. Intersection with the preceding
+neighborhood proves the claim.
+\end{proof}
+
+The interval in \eqref{qubit} is locally order-sharp in impurity
+when only $p_2,p_3$ are known and the underlying pure negativity
+is away from zero. To see this explicitly, choose $0<c<1/2$
+and a two-level Schmidt pure state $\psi(c)$ with product of
+Schmidt amplitudes $c$. In $2\times3$ put
+\[
+ A_t=(1-t)\psi(c)+t|02\rangle\langle02|,\qquad
+ B_t=(1-t)\psi(c')+t|01\rangle\langle01|,
+ \qquad (c')^2=\frac{(1-t)c^2}{1-2t}.
+\]
+Here pure kets denote their projectors. For small positive $t$,
+$c'<1/2$; both mixtures use orthogonal unit vectors, yielding
+$p_2=(1-t)^2+t^2$. The only off-diagonal PT blocks are respectively
+the symmetric pair $\pm(1-t)c$ and
+$\left(\begin{smallmatrix}t&(1-t)c'\\(1-t)c'&0\end{smallmatrix}\right)$.
+Thus
+\[
+\begin{split}
+ p_3(A_t)&=(1-t)^3(1-3c^2)+t^3,\\
+ p_3(B_t)&=(1-t)^3(1-3(c')^2)+t^3+3t(1-t)^2(c')^2=p_3(A_t).
+\end{split}
+\]
+Their negativities are $(1-t)c$ and
+$(\sqrt{t^2+4(1-t)^2(c')^2}-t)/2$. The derivative at zero of
+their difference is $(1-c)/2>0$. Hence the physical fiber width
+can be $\Theta(1-p_2)$; the upper of that order follows from
+\eqref{qubit} on compact subsets bounded away from zero pure
+negativity. This example does not impose equality of $p_4$.
+
+
+\begin{proposition}\label{even-gap}
+There is a nonempty open set of full-rank qubit--qutrit even
+moment data $(p_2,p_4)$ for which the physical minimum of
+negativity strictly exceeds the signed spectral-relaxation
+minimum. On explicit data the physical minimum exceeds $.398$
+while a feasible signed spectrum has negativity $.39$.
+\end{proposition}
+\begin{proof}
+The pure top-eigenprojector argument of Proposition~\ref{gap}
+also gives $|p_4(\rho)-p_4(\psi)|\leq8\epsilon$,
+where $\epsilon=1-p_2$, by telescoping the fourth trace.
+For a pure qubit state of negativity $c$, $p_4=(1-2c^2)^2$.
+Consequently every actual qubit--qudit density satisfies
+\[
+ \N(\rho)\geq
+ \max\left(0,\sqrt{\frac{(1-\sqrt{p_4+8\epsilon})_+}{2}}
+                  -2\epsilon\right).
+\]
+Use the same pure probabilities $4/5,1/5$ and their depolarized
+full-rank data with $u=9999/10000$ from Proposition~\ref{gap}.
+Select $q=39/100$ and put $s_1=1+q,s_2=p_2-q^2,s_4=p_4-q^4$,
+\[
+ e_2=(s_1^2-s_2)/2,\qquad
+ e_3=(s_4-s_1^4+4s_1^2e_2-2e_2^2)/(4s_1).
+\]
+For both the pure and the depolarized data, rational substitution
+at the endpoints establishes one positive root of
+$z^3-s_1 z^2+e_2 z-e_3$ in each interval
+$(.159,.162),(.430,.433),(.796,.799)$.
+These three roots, $-q,0,0$ have trace one and the desired
+$p_2,p_4$ by Newton identities, negativity $.39$, and satisfy
+the elementary spectral constraints of Proposition~\ref{gap}.
+For the actual depolarized data the bound just proved exceeds
+$.398$: with $c_0=.398+2\epsilon<1/2$,
+exact rational arithmetic gives $p_4+8\epsilon<(1-2c_0^2)^2$.
+
+The comparator's three positive roots can be varied at fixed
+$-q,0,0$ to produce an open moment image at trace one, since
+the derivative rows proportional to $1,x,x^3$ on three
+distinct positive nodes are independent by strict convexity
+of $x^3$. The depolarized actual PT also has three distinct
+positive eigenvalues; vary them at fixed eigenbasis preserving
+trace and inverse-PT positivity by openness. Thus there is an
+open common region on which the comparator remains admissible
+and the strict physical lower bound persists.
+\end{proof}
+
+The comparator also defines an admissible squared-spectrum
+weighted measure in the Gauss--Radau relaxation of
+\cite{chakrabarty}, with weights $\lambda_i^2/p_2$ at nodes
+$\lambda_i^2/p_2$. Its logarithmic negativity is strictly below
+the physical lower bound here. Thus the physical gain in lower
+certification is not explained merely by replacing arbitrary
+quadrature weights with exactly six equal signed eigenvalue
+multiplicities.
+
+\section{Discussion and limitations}
+\subsection{Comparison with unrestricted quantum measurements}
+
+For fixed dimensions the unrestricted quantum minimax expected
+absolute error is $\Theta(n^{-1/2})$, over all states or over
+promised pure states. This standard comparison is useful for
+interpreting the architecture-specific exponents.
+
+For the upper choose a finite informationally complete
+single-copy POVM (e.g. the paired effects proportional to
+$I\pm F_i$, where the $F_i$ form a traceless Hermitian basis
+with operator norms at most one). Empirical frequencies have
+expected Euclidean error $O_D(n^{-1/2})$, and a fixed linear
+inverse and a closest physical fit have expected trace-norm
+error of that order by finite-dimensional norm equivalence.
+For pure inputs one can fit in the pure class. The induced
+trace-norm bound $\|X^\Gamma\|_1\leq r\|X\|_1$ follows, as in
+the qubit proof above, by singular value decomposition and the
+Schmidt coefficient bound on each rank-one ket-bra. Since
+$\|\rho^\Gamma\|_1\geq1$, the log-negativity error is at most
+$r\|\widehat\rho-\rho\|_1$.
+
+For the lower take the pure kets $\cos\theta|00\rangle+
+\sin\theta|11\rangle$ at fixed $0<\theta<\pi/4$ and at
+$\theta+u$, with $u=c/\sqrt n$. Their negativity functional
+$\log(1+\sin2\theta)$ has nonzero derivative and gap
+$\Theta(n^{-1/2})$, whereas the $n$-copy pure-state trace
+distance is $\sqrt{1-\cos^{2n}(u)}\leq1/2$ for sufficiently
+small constant $c$. Measurement cannot increase trace distance,
+so Le Cam's argument gives the root-$n$ lower for arbitrary
+POVMs, including jointly on the copies. This pair belongs
+to both classes.
+
+\subsection{Interpretation and scope}
+
+For the all-order architecture the signed spectral problem and
+the physical problem agree in the worst-case sampling exponent because the near-product
+lower obstruction can be realized inside the positive state cone.
+They need not agree at individual moment vectors, as
+Propositions~\ref{gap} and \ref{even-gap} show. The even-only
+correction demonstrates a second distinction between signed and
+even moment measurement architectures; the two-qubit physical
+inverse constraints improve the even-only worst-case exponent. There is no conflict with the exact
+two-qubit inverse characterization and two-moment bounds
+of \cite{dou}; our strict-gap example uses a qubit--qutrit system
+and a different quantitative question. The optimal even-moment
+quadrature lower bounds of \cite{chakrabarty} concern a relaxed
+measure optimization; they do not impose a fixed number of
+equal-weight signed eigenvalues and inverse-PT positivity. The
+moment-order PPT detection result \cite{luminary} already gives
+physical collisions through order $D-1$; our collision is organized
+near the pure-product boundary for the rare-outcome statistical
+rate, not a new claim of maximal detection order. The pure and
+local full-rank results distinguish two types of spectral
+singularity, with effective maximal small clusters $r-1$ and $L$.
+
+These conclusions should not be extrapolated to other protocols.
+Measurements retaining additional information beyond the complete
+cyclic eigenphase, streaming records, local randomized measurements
+and state tomography can behave differently. Increasing order within the ideal single-bit architecture does not
+improve the exponent when an order-$j$ bit costs $j$ copies.
+For calibrated noisy bits the pure rank-two case is the stated
+adaptive exception. In particular the proof does not assert an
+information-theoretic quantum lower bound under arbitrary POVMs.
+The ideal minimax exponents hold at fixed dimensions, iid
+input, exact cyclic or phase tests without instrument error;
+Section~\ref{noise-section} treats a fixed calibrated binary flip.
+All these results use a copy budget. The explicit polynomial
+estimators require no physical-law fitting; we make no claim of
+dimension-uniform computational efficiency or constants. Stronger
+finite-data physical feasible-set algorithms in general
+dimensions remain distinct open problems.
+
+\section*{Verification and contributions}
+The analytic proofs here are written mathematical arguments.
+The accompanying source and checks include exact rational
+verification of the quartic, cubic and full-rank gaps in
+Propositions~\ref{gap} and \ref{even-gap}, plus the exact
+rational two-qubit noisy witness, and a Lean module on actual finite Newton identities for monic
+constant perturbations. The declarations below check exact finite identities:
+\begin{quote}\small\ttfamily
+PTMoment.lower\_power\_equal\\
+PTMoment.top\_power\_difference
+\end{quote}
+They prove power-sum preservation through degree $D-1$ and the signed top-order
+difference for two supplied root lists with characteristic polynomials
+differing by a constant. This is the algebra in \eqref{collision};
+root existence and physical realization remain written.
+
+Further finite Lean modules check the actual complex factor norm,
+the two-selected-root product bound in \eqref{tworoot}, the binary
+rare square-root probability identity and exact scalar exponent
+balances.
+The even-moment module checks the actual signed
+polynomial product, the $\Delta C$ identity, the two-qubit NPT
+denominator inequality $e_2-e_3\geq A/8$ under its stated scalar
+premises, and the two even-order exponent balances. All four
+source modules were compiled strictly and
+replayed by the native kernel from a fresh source-only closure
+using Lean 4.34.1 and the pinned Mathlib revision documented in
+the archive. The 19 printed principal axiom inventories contain
+only standard axioms. These checks do not constitute an end-to-end
+formalization of the analytic or statistical theorems.
+
+The author contributed to problem selection, critical interrogation
+of intermediate arguments, and direction of solution strategies.
+OpenAI ChatGPT assisted with mathematical development,
+formalization, computation and drafting; Google Gemini assisted
+with mathematical critique and refinement.
+This is an unrefereed preprint.
+
+\begin{thebibliography}{99}
+\bibitem{vidal} G. Vidal and R. F. Werner, Computable measure of entanglement,
+Phys. Rev. A \textbf{65}, 032314 (2002), \href{https://arxiv.org/abs/quant-ph/0102117}{arXiv:quant-ph/0102117}.
+\bibitem{carteret05} H. A. Carteret, Noiseless quantum circuits for the Peres separability criterion,
+Phys. Rev. Lett. \textbf{94}, 040502 (2005), \href{https://arxiv.org/abs/quant-ph/0309216}{arXiv:quant-ph/0309216}.
+\bibitem{carteret16} H. A. Carteret, Estimating the entanglement negativity from low-order moments of the partially transposed density matrix,
+\href{https://arxiv.org/abs/1605.08751}{arXiv:1605.08751} (2016).
+\bibitem{yu} X.-D. Yu, S. Imai and O. G\"uhne, Optimal entanglement certification from moments of the partial transpose,
+Phys. Rev. Lett. \textbf{127}, 060504 (2021), \href{https://arxiv.org/abs/2103.06897}{arXiv:2103.06897}.
+\bibitem{neven} A. Neven et al., Symmetry-resolved entanglement detection using partial transpose moments, npj Quantum Inf. \textbf{7}, 152 (2021), \href{https://arxiv.org/abs/2103.07443}{arXiv:2103.07443}.
+\bibitem{bartkiewicz} K. Bartkiewicz, J. Beran, K. Lemr, M. Norek and A. Miranowicz, Quantifying entanglement of a two-qubit system via measurable and invariant moments of its partially transposed density matrix,
+Phys. Rev. A \textbf{91}, 022323 (2015), \href{https://arxiv.org/abs/1411.7977}{arXiv:1411.7977}.
+\bibitem{dou} R. Dou, S. Wu and Z.-B. Chen, The inverse eigenvalue problem for partial transposes of two-qubit states, \href{https://arxiv.org/abs/2608.29068}{arXiv:2608.29068} (2026).
+\bibitem{jiang} W.-J. Jiang, J.-T. Qiu and X.-D. Yu, Spectral bounds for the partial transpose, \href{https://arxiv.org/abs/2609.06617}{arXiv:2609.06617} (2026).
+\bibitem{chakrabarty} S. Chakrabarty and A. S. Majumdar, Many-body entanglement quantification in arbitrary states through a few partial-transpose moments, \href{https://arxiv.org/abs/2610.36156}{arXiv:2610.36156} (2026).
+\bibitem{calabrese} P. Ruggiero, V. Alba and P. Calabrese, Negativity spectrum of one-dimensional conformal field theories, \href{https://arxiv.org/abs/1607.02992}{arXiv:1607.02992} (2016).
+\bibitem{horodecki} P. Horodecki, M. Lewenstein, G. Vidal and I. Cirac, Operational criterion and constructive checks for the separability of low-rank density matrices,
+Phys. Rev. A \textbf{62}, 032310 (2000), \href{https://arxiv.org/abs/quant-ph/0002089}{arXiv:quant-ph/0002089}.
+\bibitem{luminary} S. Schubr, Optimal moment order for detecting a negative partial transpose, Luminary Research Archive, \href{https://research.luminaryoddities.org/LO-2026-0200/v/4}{LO-2026-0200, version 4}, DOI 10.5281/zenodo.24801165 (2026-12-03).
+\bibitem{elben} A. Elben et al., Mixed-state entanglement from local randomized measurements, Phys. Rev. Lett. \textbf{125}, 200501 (2020), \href{https://arxiv.org/abs/2007.06305}{arXiv:2007.06305}.
+\bibitem{huang} J. Huang, X. Wang, X. Yuan and Y. Zhang, Streaming the partial-transpose moment hierarchy with order-independent quantum memory, \href{https://arxiv.org/abs/2606.14204v3}{arXiv:2606.14204v3} (2026).
+\end{thebibliography}
+\end{document}
