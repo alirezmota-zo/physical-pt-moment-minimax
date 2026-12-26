@@ -2,7 +2,7 @@
 
 **Ali Reza Motavalli** · independent researcher · [ORCID 0009-0002-7640-125X](https://orcid.org/0009-0002-7640-125X)
 
-Unrefereed preprint, 25 December 2026.
+Unrefereed preprint, 25 December 2026. Revised 26 December 2026.
 
 - [Read the paper (PDF)](PT-Moment.pdf)
 - [LaTeX source](PT-Moment.tex)
@@ -20,8 +20,16 @@ The results are specific to the stated measurement architectures, not unrestrict
 
 The archive includes the exact manuscript source, three standalone Python standard-library rational checks, four finite Lean modules, their compiler and native kernel replay receipts, and replay instructions. Lean 4.34.1 and Mathlib are pinned in the verification note. Nineteen printed principal declarations have standard axiom inventories. The written analytic, physical-state and statistical proofs are not end-to-end Lean verified.
 
-The author contributed to problem selection, critical interrogation of intermediate arguments, and the direction of solution strategies. OpenAI ChatGPT assisted with mathematical development, formalization, computation and drafting; Google Gemini assisted with mathematical critique and refinement. The preprint has not undergone journal peer review.
+The author contributed to problem selection, critical interrogation of intermediate arguments, and the direction of solution strategies.
+
+OpenAI ChatGPT assisted with mathematical development, formalization, computation and drafting. In the original study, Google Gemini assisted with mathematical critique and refinement. The preprint has not undergone journal peer review.
 
 **Keywords:** quantum entanglement; logarithmic negativity; partial-transpose moments; cyclic permutations; quantum measurement; minimax estimation; rare outcomes; statistical inverse problems; physical moment constraints.
 
 Original manuscript and accompanying proof sources: CC BY 4.0. Third-party materials and dependencies retain their licenses.
+
+## Revision of 26 December 2026
+
+[Scott Schubr, version 4, Proposition 3, page 5](https://research.luminaryoddities.org/LO-2026-0200/v/4/files/Optimal_Moment_Order_NPT_Ed4.pdf#page=5) gives separable and NPT states matching through moment D−1. The theorem now cites this result directly. Its statistical construction uses strictly positive density matrices approaching the same pure product, with a logarithmic negativity gap of order t and an order-D moment gap of order t^(D−1).
+
+The theorem statements and Lean sources are unchanged. The accompanying receipts document the original checks. The editorial revision was prepared with OpenAI Codex.

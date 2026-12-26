@@ -13,8 +13,8 @@
 \newcommand{\R}{\mathbb R}
 \newcommand{\C}{\mathbb C}
 \title{Sharp statistical limits of partial-transpose moment measurements}
-\author{Ali Reza Motavalli\thanks{Independent researcher. ORCID: \href{https://orcid.org/0009-0002-7640-125X}{0009-0002-7640-125X}.}}
-\date{}
+\author{Ali Reza Motavalli\\[2pt]\small Independent researcher\\[6pt]\small\itshape For Zohre}
+\date{Revised 26 December 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -65,7 +65,7 @@ of moments from shared sequential outcome records with
 order-independent active memory; that is a different observation
 architecture from disjoint cyclic blocks. Two-qubit
 negativity can be recovered from three nontrivial moments
-\cite{bartkiewicz}. Recent results include physical inverse spectral
+\cite{bartkiewicz}. Related results include physical inverse spectral
 constraints for two qubits \cite{dou}, Ky Fan bounds at fixed purity
 \cite{jiang}, and optimal lower quadrature bounds from even moments
 \cite{chakrabarty}. These are distinct from the statistical question:
@@ -256,6 +256,13 @@ at most a Lipschitz factor one, proving the theorem.
 \end{proof}
 
 \section{Sharp physical mixed-state lower bound}
+
+Schubr \cite[Proposition~3, version~4]{luminary} constructs a
+separable state and an NPT state whose partial-transpose moments
+agree through order $D-1$. Here both density matrices are strictly
+positive and approach the same pure product state. The sizes of
+the logarithmic negativity gap and the order-$D$ moment gap along
+this family enter the statistical lower bound.
 
 \begin{theorem}\label{global}
 For every $d_A,d_B\geq2$ the global minimax risk of the binary moment
@@ -499,7 +506,7 @@ Section~3 gives the asserted upper.
 
 \subsection{Exact physical sign-sum crossing in higher dimensions}
 
-A new obstruction is needed for the lower, since squared
+The lower bound uses a different obstruction, since squared
 moments do not encode the signed sum directly. Let $m=D-1$.
 As in Section~3.2, choose a product projector $P_0$ and a
 two-by-two local rectangle $W$ disjoint from it. There are
@@ -1582,7 +1589,7 @@ The global upper can safely relax to $\mathcal X_D$ but that
 relaxation need not give the sharp feasible interval for particular
 moment data. We exhibit this strictly in $2\times3$, including a
 neighborhood of full-rank physical data. In $2\times2$ the complete
-physical inverse theorem is already known \cite{dou}.
+physical inverse theorem is given in \cite{dou}.
 
 \begin{proposition}\label{gap}
 There is a nonempty open set of $2\times3$ physical $(p_2,p_3,p_4)$
@@ -1792,10 +1799,10 @@ and a different quantitative question. The optimal even-moment
 quadrature lower bounds of \cite{chakrabarty} concern a relaxed
 measure optimization; they do not impose a fixed number of
 equal-weight signed eigenvalues and inverse-PT positivity. The
-moment-order PPT detection result \cite{luminary} already gives
-physical collisions through order $D-1$; our collision is organized
+moment-order PPT detection result \cite{luminary} gives
+physical collisions through order $D-1$. Our collision is organized
 near the pure-product boundary for the rare-outcome statistical
-rate, not a new claim of maximal detection order. The pure and
+rate. The pure and
 local full-rank results distinguish two types of spectral
 singularity, with effective maximal small clusters $r-1$ and $L$.
 
@@ -1847,12 +1854,12 @@ the archive. The 19 printed principal axiom inventories contain
 only standard axioms. These checks do not constitute an end-to-end
 formalization of the analytic or statistical theorems.
 
-The author contributed to problem selection, critical interrogation
-of intermediate arguments, and direction of solution strategies.
+The author contributed to problem selection, critical interrogation of intermediate arguments, and the direction of solution strategies.
+
 OpenAI ChatGPT assisted with mathematical development,
-formalization, computation and drafting; Google Gemini assisted
+formalization, computation and drafting. In the original study, Google Gemini assisted
 with mathematical critique and refinement.
-This is an unrefereed preprint.
+This is an unrefereed preprint. OpenAI Codex assisted with this editorial revision.
 
 \begin{thebibliography}{99}
 \bibitem{vidal} G. Vidal and R. F. Werner, Computable measure of entanglement,
