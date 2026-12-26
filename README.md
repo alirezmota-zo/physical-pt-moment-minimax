@@ -1,5 +1,7 @@
 # Sharp statistical limits of partial-transpose moment measurements
 
+**Lean supplement of 27 December 2026.** [A two-qubit collision and adaptive binary risk](formal/2026-12-27/README.md) gives the exact assumptions, conclusions and replay instructions. The manuscript and its archived proof files are unchanged.
+
 **Ali Reza Motavalli** · independent researcher · [ORCID 0009-0002-7640-125X](https://orcid.org/0009-0002-7640-125X)
 
 Unrefereed preprint, 25 December 2026. Revised 26 December 2026.
